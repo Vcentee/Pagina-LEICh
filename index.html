@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | LEIC</title>
+
+    <!-- Conexión con CSS -->
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("leic-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            // El sitio conserva el tema claro si el almacenamiento no está disponible.
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CONTENEDOR DEL HEADER -->
+    <div class="site-header" id="site-header">
+        <!-- FRANJA INSTITUCIONAL -->
+        <div class="institutional-bar">
+            <!-- LOGO INSTITUCIONAL -->
+            <a href="https://eic.pucv.cl/" class="institutional-logo" aria-label="Página de inicio">
+                <img src="Images/EIC PUCV.svg" alt="Escuela de Ingeniería Civil PUCV" class="logo-full">
+                <img src="Images/EIC.svg" alt="EIC" class="logo-compact">
+            </a>
+
+            <!-- REDES SOCIALES -->
+            <div class="institutional-socials">
+
+                <a href="https://www.instagram.com/ingenieriacivilpucv/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="institutional-social">
+                    <img src="Icons/instagram.svg" alt="">
+                </a>
+
+                <a href="https://x.com/eic_pucv" target="_blank" rel="noopener noreferrer" aria-label="X" class="institutional-social">
+                    <img src="Icons/x.svg" alt="">
+                </a>
+
+                <a href="https://www.facebook.com/pucv.eic" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="institutional-social">
+                    <img src="Icons/facebook.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/company/ingenieriacivilpucv/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="institutional-social">
+                    <img src="Icons/linkedin.svg" alt="">
+                </a>
+                <button class="institutional-social theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/></svg>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- NAVBAR -->
+        <header class="navbar" id="navbar">
+
+            <!-- Conserva aquí todo tu contenido actual del navbar -->
+            <div class="navbar-fluid">
+                <div class="fluid-longitudinal fluid-longitudinal-one"></div>
+                <div class="fluid-longitudinal fluid-longitudinal-two"></div>
+                <div class="fluid-longitudinal fluid-longitudinal-three"></div>
+            </div>
+           
+        <nav class="nav-links" id="nav-links">
+            <div class="nav-side nav-left">
+                <div class="nav-group team-group">
+                    <div class="nav-group-items">
+                        <a href="Secondary/equipo.html" class="nav-item">
+                            <img src="Icons/box.svg" alt="" class="nav-icon">
+                            <span>Equipo in Situ</span>
+                        </a>
+
+                        <a href="Secondary/gemelos.html" class="nav-item">
+                            <img src="Icons/box-dashed.svg" alt="" class="nav-icon">
+                            <span>Gemelos Digitales</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-group">
+
+                    <a href="Secondary/investigacion.html" class="nav-item">
+                        <img src="Icons/book-open.svg" alt="" class="nav-icon">
+                        <span>Investigación</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="nav-group nav-center">
+
+                <a href="index.html" class="nav-item">
+                    <img src="Icons/house.svg" alt="" class="nav-icon">
+                    <span>Inicio</span>
+                </a>
+
+            </div>
+
+            <div class="nav-side nav-right">
+                <div class="nav-group">
+                    <a href="Secondary/personas.html" class="nav-item">
+                        <img src="Icons/user-group.svg" alt="" class="nav-icon">
+                        <span>Personas</span>
+                    </a>
+
+                </div>
+
+                <!-- CONTACTO -->
+                <div class="nav-group">
+
+                    <a href="Secondary/contacto.html" class="nav-item">
+                        <img src="Icons/send.svg" alt="" class="nav-icon">
+                        <span>Contacto</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+        </header>
+
+    </div>
+
+    <!-- CONTENIDO DE LA PÁGINA -->
+    <main class="home-page home-overview">
+        <section class="home-welcome home-screen" aria-labelledby="home-title">
+            <div class="home-welcome-copy">
+                <p class="home-kicker">Laboratorio de hidráulica · PUCV</p>
+                <h1 id="home-title">Bienvenidos a <span>PÁGINA</span></h1>
+                <p class="home-intro">Un espacio para conocer los equipos, las líneas de investigación y las personas que dan vida al laboratorio.</p>
+                <div class="home-scroll-prompt">
+                    <p class="home-scroll-hint" id="home-scroll-hint">Los elementos circulares son interactivos. ¡Pruébalo!</p>
+                    <a class="home-scroll-button" id="home-scroll-button" href="#equipo-in-situ" aria-label="Continuar al contenido"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-screen home-topic" id="equipo-in-situ" aria-labelledby="home-equipo-title">
+            <div class="home-topic-copy"><a class="home-section-title-link" href="Secondary/equipo.html"><span class="home-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><h2 id="home-equipo-title">Equipo in Situ</h2></a><p>Un canal hidráulico de pendiente variable y un circuito de tuberías permiten observar y estudiar fenómenos de flujo en condiciones controladas.</p></div>
+            <div class="home-reserved-visual" role="img" aria-label="Imagen del Equipo in Situ pendiente"><span class="home-image-pending" aria-hidden="true">Imagen pendiente</span></div>
+        </section>
+
+        <section class="home-screen home-topic home-topic-reverse" id="gemelos-digitales" aria-labelledby="home-gemelos-title">
+            <div class="home-topic-copy"><a class="home-section-title-link" href="Secondary/gemelos.html"><span class="home-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v3"/><path d="M12 22v-3"/><path d="m18.268 18.732 1.732-1a2 2 0 0 0 1-1.733V14"/><path d="M20.7 7 18 8.552"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-1.732-1"/><path d="M3 10V8a2 2 0 0 1 1-1.73l1.732-1"/><path d="M3.3 7 6 8.552"/><path d="m5.732 18.732-1.732-1A2 2 0 0 1 3 16v-2"/><path d="m9.268 20.732 1.732 1a2 2 0 0 0 2-.002l1.732-.998"/><path d="m9.268 3.27 1.732-1a2 2 0 0 1 2 0l1.732 1"/><path d="m9.468 10.54 2.533 1.462 2.533-1.463"/></svg></span><h2 id="home-gemelos-title">Gemelos Digitales</h2></a><p>Modelos digitales conectados al comportamiento de sistemas físicos, para explorar, representar y comprender sus dinámicas.</p></div>
+            <div class="home-reserved-visual home-reserved-digital" role="img" aria-label="Imagen de Gemelos Digitales pendiente"><span class="home-image-pending" aria-hidden="true">Imagen pendiente</span></div>
+        </section>
+
+        <section class="home-screen home-research" aria-labelledby="home-research-title">
+            <div class="home-topic-copy"><a class="home-section-title-link" href="Secondary/investigacion.html"><span class="home-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></span><h2 id="home-research-title">Investigación</h2></a><p>Desde flujos hidráulicos hasta hemodinámica y modelación atmosférica: conoce las líneas de trabajo del laboratorio y otras áreas relacionadas.</p></div>
+            <div class="home-research-preview">
+                <div class="home-research-art" role="img" aria-label="Imagen de investigación pendiente">
+                    <span class="home-image-pending" aria-hidden="true">Imagen pendiente</span>
+                    <video class="home-research-video" playsinline muted preload="metadata" tabindex="-1" aria-label="Video de Modelación atmosférica y calidad del aire">
+                        <source src="Videos/InvMACA1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="home-research-caption"><span class="home-slide-count">01 / 06</span><h3 class="home-research-name">Hemodinámica</h3></div>
+                <div class="home-carousel-controls"><button type="button" class="home-carousel-button" data-research-step="-1" aria-label="Investigación anterior">←</button><button type="button" class="home-carousel-button" data-research-step="1" aria-label="Investigación siguiente">→</button>
+            </div>
+            </div>
+        </section>
+
+        <section class="home-screen home-people-section" aria-labelledby="home-people-title">
+            <div class="home-people-heading"><a class="home-section-title-link" href="Secondary/personas.html"><span class="home-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v1"/><path d="M19 10h1a2 2 0 0 1 2 2v1"/><path d="M5 10H4a2 2 0 0 0-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg></span><h2 id="home-people-title">Personas</h2></a><p>Conoce a quienes participan en las líneas de trabajo del laboratorio.</p></div>
+            <div class="home-people-carousel" aria-label="Personas del laboratorio">
+                <div class="home-people-track">
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Lucas de Groote"></div><h3>Lucas de Groote</h3><p class="person-role">Estudiante de Pregrado</p><p class="person-research">Flujo en sistemas abiertos</p></article>
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Lucas de la Fuente"></div><h3>Lucas de la Fuente</h3><p class="person-role">Estudiante de Pregrado</p><p class="person-research">Flujo en sistemas abiertos</p></article>
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Felipe Galarce"></div><h3>Felipe Galarce</h3><p class="person-role">Académico</p><p class="person-research">Hemodinámica</p><p class="person-research">Reconstrucción de estados dinámicos</p></article>
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Guillermo Olivares"></div><h3>Guillermo Olivares</h3><p class="person-role">Colaborador</p><p class="person-research">Modelación atmosférica y calidad del aire</p></article>
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Mauricio Portilla"></div><h3>Mauricio Portilla</h3><p class="person-role">Estudiante de Postgrado</p><p class="person-research">Gemelos digitales</p><p class="person-research">Reconstrucción de estados dinámicos</p></article>
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Bastián Ramirez"></div><h3>Bastián Ramirez</h3><p class="person-role">Estudiante de Pregrado</p><p class="person-research">Flujo de sistemas cerrados</p></article>
+                    <article class="home-person-card"><div class="person-photo" role="img" aria-label="Foto de Vicente Salas"></div><h3>Vicente Salas</h3><p class="person-role">Estudiante de Pregrado</p><p class="person-research">Gemelos digitales</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-screen home-contact-section" aria-labelledby="home-contact-title">
+            <h2 id="home-contact-title">¿Tienes alguna duda?</h2>
+            <a class="home-contact-link" href="Secondary/contacto.html" aria-label="Ir a la página de contacto"><span><img src="Icons/send.svg" alt=""></span><small>Contáctanos</small></a>
+        </section>
+    </main>
+
+    <!-- MARCADOR DEL FINAL DE LA PÁGINA -->
+        <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-location">
+                    <a href="https://www.google.com/maps/place/Escuela+de+Ingenier%C3%ADa+Civil+(EIC)+-+PUCV/@-33.0450072,-71.6167749,16z/data=!4m6!3m5!1s0x9689e190ea1c121f:0xf11bef87529b7c86!8m2!3d-33.044713!4d-71.6131344!16s%2Fg%2F11ty4mk9zw?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-map-icon">
+                        <img src="Icons/Location.svg" alt="Ver ubicación en Google Maps" class="footer-location-icon">
+                    </a>
+
+                    <div class="footer-text">
+                        <a href="https://www.google.com/maps/place/Escuela+de+Ingenier%C3%ADa+Civil+(EIC)+-+PUCV/@-33.0450072,-71.6167749,16z/data=!4m6!3m5!1s0x9689e190ea1c121f:0xf11bef87529b7c86!8m2!3d-33.044713!4d-71.6131344!16s%2Fg%2F11ty4mk9zw?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-address">
+                            Avenida Brasil #2147, Valparaíso – Chile
+                        </a>
+                        <span class="footer-reference">Piso -1, EIC -1-7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- MARCADOR DEL FINAL DE LA PÁGINA -->
+    <div id="page-end"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

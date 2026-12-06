@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEIC - Personas</title>
+
+    <!-- Conexión con CSS -->
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("leic-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            // El sitio conserva el tema claro si el almacenamiento no está disponible.
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- CONTENEDOR DEL HEADER -->
+    <div class="site-header" id="site-header">
+
+        <!-- FRANJA INSTITUCIONAL -->
+        <div class="institutional-bar">
+
+            <!-- LOGO INSTITUCIONAL -->
+            <a href="https://eic.pucv.cl/" class="institutional-logo" aria-label="Página de inicio">
+                <img src="../Images/EIC PUCV.svg" alt="Escuela de Ingeniería Civil PUCV" class="logo-full">
+                <img src="../Images/EIC.svg" alt="EIC" class="logo-compact">
+            </a>
+
+            <!-- REDES SOCIALES -->
+            <div class="institutional-socials">
+
+                <a href="https://www.instagram.com/ingenieriacivilpucv/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="institutional-social">
+                    <img src="../Icons/instagram.svg" alt="">
+                </a>
+
+                <a href="https://x.com/eic_pucv" target="_blank" rel="noopener noreferrer" aria-label="X" class="institutional-social">
+                    <img src="../Icons/x.svg" alt="">
+                </a>
+
+                <a href="https://www.facebook.com/pucv.eic" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="institutional-social">
+                    <img src="../Icons/facebook.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/company/ingenieriacivilpucv/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="institutional-social">
+                    <img src="../Icons/linkedin.svg" alt="">
+                </a>
+                <button class="institutional-social theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- NAVBAR -->
+        <header class="navbar" id="navbar">
+
+            <div class="navbar-fluid">
+                <div class="fluid-longitudinal fluid-longitudinal-one"></div>
+                <div class="fluid-longitudinal fluid-longitudinal-two"></div>
+                <div class="fluid-longitudinal fluid-longitudinal-three"></div>
+            </div>
+
+            <nav class="nav-links" id="nav-links">
+
+                <div class="nav-side nav-left">
+
+                    <div class="nav-group team-group">
+                        <div class="nav-group-items">
+
+                            <a href="equipo.html" class="nav-item">
+                                <img src="../Icons/box.svg" alt="" class="nav-icon">
+                                <span>Equipo in Situ</span>
+                            </a>
+
+                            <a href="gemelos.html" class="nav-item">
+                                <img src="../Icons/box-dashed.svg" alt="" class="nav-icon">
+                                <span>Gemelos Digitales</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="nav-group">
+                        <a href="investigacion.html" class="nav-item">
+                            <img src="../Icons/book-open.svg" alt="" class="nav-icon">
+                            <span>Investigación</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="nav-group nav-center">
+                    <a href="../index.html" class="nav-item">
+                        <img src="../Icons/house.svg" alt="" class="nav-icon">
+                        <span>Inicio</span>
+                    </a>
+                </div>
+
+                <div class="nav-side nav-right">
+
+                    <div class="nav-group">
+                        <a href="personas.html" class="nav-item">
+                            <img src="../Icons/user-group.svg" alt="" class="nav-icon">
+                            <span>Personas</span>
+                        </a>
+                    </div>
+
+                    <!-- CONTACTO -->
+                    <div class="nav-group">
+                        <a href="contacto.html" class="nav-item">
+                            <img src="../Icons/send.svg" alt="" class="nav-icon">
+                            <span>Contacto</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </nav>
+        </header>
+    </div>
+
+    <!-- CONTENIDO DE LA PÁGINA -->
+    <!-- CONTENIDO DE LA PÁGINA -->
+    <main class="contact-page">
+        <section class="contact-section" aria-labelledby="contact-title">
+            <header class="contact-heading">
+                
+                <h1 id="contact-title">Conoce a las personas detrás del proyecto</h1>
+
+            </header>
+                        <form class="people-filters" id="people-filters" role="search" aria-label="Filtrar personas">
+                <label class="filter-field">
+                    <span>Cargo</span>
+                    <select id="role-filter" name="cargo">
+                        <option value="">Todos los cargos</option>
+                        <option value="Académico">Académico</option>
+                        <option value="Estudiante de Postgrado">Estudiante de Postgrado</option>
+                        <option value="Estudiante de Pregrado">Estudiante de Pregrado</option>
+                        <option value="Colaborador">Colaborador</option>
+                    </select>
+                </label>
+                <label class="filter-field">
+                    <span>Línea de investigación</span>
+                    <select id="research-filter" name="linea">
+                        <option value="">Todas las líneas</option>
+                        <option value="Hemodinámica">Hemodinámica</option>
+                        <option value="Flujo de sistemas cerrados">Flujo de sistemas cerrados</option>
+                        <option value="Flujo en sistemas abiertos">Flujo en sistemas abiertos</option>
+                        <option value="Gemelos digitales">Gemelos digitales</option>
+                        <option value="Modelación atmosférica y calidad del aire">Modelación atmosférica y calidad del aire</option>
+                        <option value="Reconstrucción de estados dinámicos">Reconstrucción de estados dinámicos</option>
+                    </select>
+                </label>
+                <label class="filter-field filter-name">
+                    <span>Nombre</span>
+                    <input id="name-filter" name="nombre" type="search" placeholder="Buscar por nombre o apellido" autocomplete="off">
+                </label>
+                <button class="clear-filters" id="clear-filters" type="reset">Limpiar filtros</button>
+            </form>
+            <p class="people-results" id="people-results" aria-live="polite"></p>
+            <div class="people-grid" id="people-grid" aria-label="Equipo de contacto">                <article class="person-card" data-name="Lucas de Groote" data-role="Estudiante de Pregrado" data-research="Flujo en sistemas abiertos">
+                    <div class="person-photo" role="img" aria-label="Foto de Lucas de Groote"></div>
+                    <h2 class="person-name">Lucas<br>de Groote</h2>
+                    <p class="person-role">Estudiante de Pregrado</p>
+                    <p class="person-research">Flujo en sistemas abiertos</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona1@ejemplo.cl" aria-label="Enviar correo a Lucas de Groote">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Lucas%20de%20Groote" aria-label="Ver investigaciones de Lucas de Groote"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+                <article class="person-card" data-name="Lucas de la Fuente" data-role="Estudiante de Pregrado" data-research="Flujo en sistemas abiertos">
+                    <div class="person-photo" role="img" aria-label="Foto de Lucas de la Fuente"></div>
+                    <h2 class="person-name">Lucas<br>de la Fuente</h2>
+                    <p class="person-role">Estudiante de Pregrado</p>
+                    <p class="person-research">Flujo en sistemas abiertos</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona2@ejemplo.cl" aria-label="Enviar correo a Lucas de la Fuente">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Lucas%20de%20la%20Fuente" aria-label="Ver investigaciones de Lucas de la Fuente"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+                <article class="person-card" data-name="Felipe Galarce" data-role="Académico" data-research="Hemodinámica|Reconstrucción de estados dinámicos">
+                    <div class="person-photo" role="img" aria-label="Foto de Felipe Galarce"></div>
+                    <h2 class="person-name">Felipe<br>Galarce</h2>
+                    <p class="person-role">Académico</p>
+                    <p class="person-research">Hemodinámica</p>
+                    <p class="person-research">Reconstrucción de estados dinámicos</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona3@ejemplo.cl" aria-label="Enviar correo a Felipe Galarce">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Felipe%20Galarce" aria-label="Ver investigaciones de Felipe Galarce"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+                <article class="person-card" data-name="Guillermo Olivares" data-role="Colaborador" data-research="Modelación atmosférica y calidad del aire">
+                    <div class="person-photo" role="img" aria-label="Foto de Guillermo Olivares"></div>
+                    <h2 class="person-name">Guillermo<br>Olivares</h2>
+                    <p class="person-role">Colaborador</p>
+                    <p class="person-research">Modelación atmosférica y calidad del aire</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona4@ejemplo.cl" aria-label="Enviar correo a Guillermo Olivares">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Guillermo%20Olivares" aria-label="Ver investigaciones de Guillermo Olivares"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+                <article class="person-card" data-name="Mauricio Portilla" data-role="Estudiante de Postgrado" data-research="Gemelos digitales|Reconstrucción de estados dinámicos">
+                    <div class="person-photo" role="img" aria-label="Foto de Mauricio Portilla"></div>
+                    <h2 class="person-name">Mauricio<br>Portilla</h2>
+                    <p class="person-role">Estudiante de Postgrado</p>
+                    <p class="person-research">Gemelos digitales</p>
+                    <p class="person-research">Reconstrucción de estados dinámicos</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona5@ejemplo.cl" aria-label="Enviar correo a Mauricio Portilla">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Mauricio%20Portilla" aria-label="Ver investigaciones de Mauricio Portilla"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+                <article class="person-card" data-name="Bastián Ramirez" data-role="Estudiante de Pregrado" data-research="Flujo de sistemas cerrados">
+                    <div class="person-photo" role="img" aria-label="Foto de Bastián Ramirez"></div>
+                    <h2 class="person-name">Bastián<br>Ramirez</h2>
+                    <p class="person-role">Estudiante de Pregrado</p>
+                    <p class="person-research">Flujo de sistemas cerrados</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona6@ejemplo.cl" aria-label="Enviar correo a Bastián Ramirez">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Basti%C3%A1n%20Ramirez" aria-label="Ver investigaciones de Bastián Ramirez"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+                <article class="person-card" data-name="Vicente Salas" data-role="Estudiante de Pregrado" data-research="Gemelos digitales">
+                    <div class="person-photo" role="img" aria-label="Foto de Vicente Salas"></div>
+                    <h2 class="person-name">Vicente<br>Salas</h2>
+                    <p class="person-role">Estudiante de Pregrado</p>
+                    <p class="person-research">Gemelos digitales</p>
+                    <div class="person-links">
+                        <a class="person-contact" href="mailto:persona7@ejemplo.cl" aria-label="Enviar correo a Vicente Salas">
+                            <img src="../Icons/Mail.svg" alt="">
+                        </a>
+                        <a class="person-contact person-contact--research" href="investigacion.html?persona=Vicente%20Salas" aria-label="Ver investigaciones de Vicente Salas"><svg class="person-research-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-info">
+
+                <div class="footer-location">
+
+                    <a href="https://www.google.com/maps/place/Escuela+de+Ingenier%C3%ADa+Civil+(EIC)+-+PUCV/@-33.0450072,-71.6167749,16z/data=!4m6!3m5!1s0x9689e190ea1c121f:0xf11bef87529b7c86!8m2!3d-33.044713!4d-71.6131344!16s%2Fg%2F11ty4mk9zw?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-map-icon">
+                        <img src="../Icons/Location.svg" alt="Ver ubicación en Google Maps" class="footer-location-icon">
+                    </a>
+
+                    <div class="footer-text">
+
+                        <a href="https://www.google.com/maps/place/Escuela+de+Ingenier%C3%ADa+Civil+(EIC)+-+PUCV/@-33.0450072,-71.6167749,16z/data=!4m6!3m5!1s0x9689e190ea1c121f:0xf11bef87529b7c86!8m2!3d-33.044713!4d-71.6131344!16s%2Fg%2F11ty4mk9zw?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-address">
+                            Avenida Brasil #2147, Valparaíso – Chile
+                        </a>
+
+                        <span class="footer-reference">Piso -1, EIC -1-7</span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- MARCADOR DEL FINAL DE LA PÁGINA -->
+    <div id="page-end"></div>
+
+    <!-- Conexión con JavaScript -->
+    <script src="../script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
