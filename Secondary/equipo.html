@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEIC - Gemelos Digitales</title>
+    <title>Equipo in Situ - LEIC Hidráulica</title>
 
     <!-- Conexión con CSS -->
     <script>
@@ -84,6 +84,11 @@
                                 <span>Gemelos Digitales</span>
                             </a>
 
+                            <a href="generador.html" class="nav-item" aria-label="Generador de Modelos">
+                                <img src="../Icons/box-wrench.svg" alt="" class="nav-icon">
+                                <span>Generador de Modelos</span>
+                            </a>
+
                         </div>
                     </div>
 
@@ -127,16 +132,47 @@
     </div>
 
     <!-- CONTENIDO DE LA PÁGINA -->
-    <main>
+    <main class="equipment-page">
+        <header class="equipment-heading">
+            <p class="equipment-eyebrow">Instalaciones del laboratorio</p>
+            <h1>Equipo in Situ</h1>
+            <p>El laboratorio cuenta con instalaciones experimentales para observar y estudiar el flujo del agua en condiciones controladas.</p>
+        </header>
 
-        <section class="section">
-            <h1>Gemelos Digitales</h1>
+        <section class="equipment-grid" aria-label="Instalaciones hidráulicas">
+            <article class="equipment-card">
+                <span class="equipment-number" aria-hidden="true">01</span>
+                <p class="equipment-category">Flujo a superficie libre</p>
+                <h2>Canal hidráulico de pendiente variable</h2>
+                <p>Un canal rectangular de 10 m de longitud. Su pendiente se puede ajustar y el agua se recircula mediante una bomba desde un conjunto de depósitos.</p>
+                <dl class="equipment-facts">
+                    <div><dt>Longitud</dt><dd>10 m</dd></div>
+                    <div><dt>Ancho de la sección</dt><dd>36 cm</dd></div>
+                    <div><dt>Pendiente</dt><dd>Variable</dd></div>
+                    <div><dt>Circulación de agua</dt><dd>Bomba y depósitos</dd></div>
+                </dl>
+            </article>
+
+            <article class="equipment-card">
+                <span class="equipment-number" aria-hidden="true">02</span>
+                <p class="equipment-category">Flujo en conducciones</p>
+                <h2>Circuito de tuberías</h2>
+                <p>Una instalación complementaria al canal para observar y estudiar el flujo del agua en conducciones cerradas, bajo condiciones controladas.</p>
+                <div class="equipment-note">
+                    <strong>¿Qué aporta?</strong>
+                    <p>Permite trabajar con una configuración de flujo distinta a la del canal abierto y ampliar las experiencias hidráulicas del laboratorio.</p>
+                </div>
+            </article>
         </section>
 
-        <section class="section">
-            <h1>Final de la página</h1>
+        <section class="equipment-digital-link" aria-labelledby="equipment-digital-title">
+            <div>
+                <p class="equipment-eyebrow">Del equipo físico al modelo</p>
+                <h2 id="equipment-digital-title">Explora el canal en su versión digital</h2>
+                <p>El canal hidráulico también cuenta con un gemelo digital que permite configurar escenarios de modelación.</p>
+            </div>
+            <a class="equipment-link" href="gemelos.html">Ver Gemelos Digitales <span aria-hidden="true">→</span></a>
         </section>
-
     </main>
 
     <!-- FOOTER -->

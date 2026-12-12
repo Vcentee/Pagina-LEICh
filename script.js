@@ -135,179 +135,182 @@ navItems.forEach(link => {
 
 // CONTROL DE POSICIÓN Y ANIMACIÓN DEL HEADER
 
-const pageEnd = document.getElementById("page-end");
-const pageBottomSpace = document.createElement("div");
-pageBottomSpace.className = "page-bottom-space";
-pageBottomSpace.setAttribute("aria-hidden", "true");
-pageEnd.insertAdjacentElement("beforebegin", pageBottomSpace);
-const headerSpacer = document.createElement("div");
-headerSpacer.className = "site-header-spacer";
-headerSpacer.setAttribute("aria-hidden", "true");
-siteHeader.insertAdjacentElement("afterend", headerSpacer);
+if (siteHeader && navbar && navLinks) {
+    const pageEnd = document.getElementById("page-end");
+    const pageBottomSpace = document.createElement("div");
+    pageBottomSpace.className = "page-bottom-space";
+    pageBottomSpace.setAttribute("aria-hidden", "true");
+    pageEnd.insertAdjacentElement("beforebegin", pageBottomSpace);
+    const headerSpacer = document.createElement("div");
+    headerSpacer.className = "site-header-spacer";
+    headerSpacer.setAttribute("aria-hidden", "true");
+    siteHeader.insertAdjacentElement("afterend", headerSpacer);
 
-let headerAnimation = false;
-let atBottomObserved = false;
-let returningUpFromBottom = false;
-let previousScrollPosition = window.scrollY;
-const mobileNavbarQuery = window.matchMedia("(max-width: 768px)");
-const isAtDocumentBottom = () =>
-    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-const setMobileCompact = compact => {
-    siteHeader.classList.toggle("is-compact", compact);
-    institutionalBar.classList.toggle("compact", compact);
-};
-setMobileCompact(mobileNavbarQuery.matches && window.scrollY > 70);
-let bottomTriggerDistance = mobileNavbarQuery.matches ? 0 : pageBottomSpace.offsetHeight;
-const mobileMenuToggle = document.createElement("button");
-mobileMenuToggle.type = "button";
-mobileMenuToggle.className = "mobile-nav-toggle";
-mobileMenuToggle.setAttribute("aria-controls", "nav-links");
-mobileMenuToggle.setAttribute("aria-expanded", "false");
-navbar.insertBefore(mobileMenuToggle, navLinks);
+    let headerAnimation = false;
+    let atBottomObserved = false;
+    let returningUpFromBottom = false;
+    let previousScrollPosition = window.scrollY;
+    const mobileNavbarQuery = window.matchMedia("(max-width: 768px)");
+    const isAtDocumentBottom = () =>
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const setMobileCompact = compact => {
+        siteHeader.classList.toggle("is-compact", compact);
+        institutionalBar.classList.toggle("compact", compact);
+    };
+    setMobileCompact(mobileNavbarQuery.matches && window.scrollY > 70);
+    let bottomTriggerDistance = mobileNavbarQuery.matches ? 0 : pageBottomSpace.offsetHeight;
+    const mobileMenuToggle = document.createElement("button");
+    mobileMenuToggle.type = "button";
+    mobileMenuToggle.className = "mobile-nav-toggle";
+    mobileMenuToggle.setAttribute("aria-controls", "nav-links");
+    mobileMenuToggle.setAttribute("aria-expanded", "false");
+    navbar.insertBefore(mobileMenuToggle, navLinks);
 
-const setMobileMenuOpen = isOpen => {
-    siteHeader.classList.toggle("mobile-menu-open", isOpen);
-    mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
-    mobileMenuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-    mobileMenuToggle.innerHTML = isOpen
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-};
+    const setMobileMenuOpen = isOpen => {
+        siteHeader.classList.toggle("mobile-menu-open", isOpen);
+        mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+        mobileMenuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+        mobileMenuToggle.innerHTML = isOpen
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    };
 
-setMobileMenuOpen(false);
-mobileMenuToggle.addEventListener("click", () => {
-    setMobileMenuOpen(!siteHeader.classList.contains("mobile-menu-open"));
-});
-navItems.forEach(link => link.addEventListener("click", () => setMobileMenuOpen(false)));
+    setMobileMenuOpen(false);
+    mobileMenuToggle.addEventListener("click", () => {
+        setMobileMenuOpen(!siteHeader.classList.contains("mobile-menu-open"));
+    });
+    navItems.forEach(link => link.addEventListener("click", () => setMobileMenuOpen(false)));
 
-const syncHeader = () => {
-    if (headerAnimation) return;
+    const syncHeader = () => {
+        if (headerAnimation) return;
 
-    if (siteHeader.classList.contains("at-bottom") === atBottomObserved) return;
+        if (siteHeader.classList.contains("at-bottom") === atBottomObserved) return;
 
-    headerAnimation = true;
+        headerAnimation = true;
 
-    if (atBottomObserved) {
-        siteHeader.classList.add("leaving");
+        if (atBottomObserved) {
+            siteHeader.classList.add("leaving");
 
-        siteHeader.addEventListener("animationend", function leaveEnd(event) {
-            if (event.animationName !== "header-leave") return;
-            siteHeader.removeEventListener("animationend", leaveEnd);
-            siteHeader.classList.remove("leaving");
-            siteHeader.classList.add("at-bottom", "entering" );
-            if (mobileNavbarQuery.matches) setMobileCompact(false);
+            siteHeader.addEventListener("animationend", function leaveEnd(event) {
+                if (event.animationName !== "header-leave") return;
+                siteHeader.removeEventListener("animationend", leaveEnd);
+                siteHeader.classList.remove("leaving");
+                siteHeader.classList.add("at-bottom", "entering" );
+                if (mobileNavbarQuery.matches) setMobileCompact(false);
 
-            siteHeader.addEventListener("animationend", function enterEnd(event) {
-                if (event.animationName !== "header-enter") return;
-                siteHeader.removeEventListener("animationend", enterEnd);
-                siteHeader.classList.remove("entering");
-                headerAnimation = false;
-                syncHeader();
-            });
-        });
-
-    } else {
-        siteHeader.classList.add("returning");
-
-        siteHeader.addEventListener("animationend", function returnEnd(event) {
-            if (event.animationName !== "header-return") return;
-            siteHeader.removeEventListener("animationend", returnEnd);
-
-            siteHeader.classList.remove("returning", "at-bottom" );
-
-
-            siteHeader.addEventListener("animationend", function topEnterEnd(event) {
-                if (event.animationName !== "header-enter-top") return;
-                siteHeader.removeEventListener("animationend", topEnterEnd);
-
-                siteHeader.classList.remove("entering-top");
-                headerAnimation = false;
-                syncHeader();
+                siteHeader.addEventListener("animationend", function enterEnd(event) {
+                    if (event.animationName !== "header-enter") return;
+                    siteHeader.removeEventListener("animationend", enterEnd);
+                    siteHeader.classList.remove("entering");
+                    headerAnimation = false;
+                    syncHeader();
+                });
             });
 
-            siteHeader.classList.add("entering-top");
-        });
-    }
-};
+        } else {
+            siteHeader.classList.add("returning");
 
-const handleEndIntersection = entries => {
-    if (mobileNavbarQuery.matches) {
-        // En móvil el final se fija hasta que la persona empieza a subir.
-        // Cambios tardíos de altura (por imágenes o contenido animado) no deben
-        // devolver el header arriba por sí solos.
-        if (!returningUpFromBottom && isAtDocumentBottom()) atBottomObserved = true;
-    } else {
-        const endIsInBottomZone = entries.some(entry => entry.isIntersecting);
-        if (!endIsInBottomZone) returningUpFromBottom = false;
-        // El margen del observador solo marca una zona de proximidad; el header
-        // cambia de lugar cuando el desplazamiento alcanza el final real.
-        atBottomObserved = isAtDocumentBottom() && !returningUpFromBottom;
-    }
-    syncHeader();
-};
+            siteHeader.addEventListener("animationend", function returnEnd(event) {
+                if (event.animationName !== "header-return") return;
+                siteHeader.removeEventListener("animationend", returnEnd);
 
-let endObserver = new IntersectionObserver(handleEndIntersection, {
-    threshold: 0,
-    // Escritorio detecta la zona reservada; ambos modos validan el final real.
-    rootMargin: `0px 0px ${bottomTriggerDistance}px 0px`
-});
+                siteHeader.classList.remove("returning", "at-bottom" );
 
-endObserver.observe(pageEnd);
 
-mobileNavbarQuery.addEventListener("change", event => {
-    setMobileCompact(event.matches && window.scrollY > 70);
-    bottomTriggerDistance = event.matches ? 0 : pageBottomSpace.offsetHeight;
-    endObserver.disconnect();
-    endObserver = new IntersectionObserver(handleEndIntersection, {
+                siteHeader.addEventListener("animationend", function topEnterEnd(event) {
+                    if (event.animationName !== "header-enter-top") return;
+                    siteHeader.removeEventListener("animationend", topEnterEnd);
+
+                    siteHeader.classList.remove("entering-top");
+                    headerAnimation = false;
+                    syncHeader();
+                });
+
+                siteHeader.classList.add("entering-top");
+            });
+        }
+    };
+
+    const handleEndIntersection = entries => {
+        if (mobileNavbarQuery.matches) {
+            // En móvil el final se fija hasta que la persona empieza a subir.
+            // Cambios tardíos de altura (por imágenes o contenido animado) no deben
+            // devolver el header arriba por sí solos.
+            if (!returningUpFromBottom && isAtDocumentBottom()) atBottomObserved = true;
+        } else {
+            const endIsInBottomZone = entries.some(entry => entry.isIntersecting);
+            if (!endIsInBottomZone) returningUpFromBottom = false;
+            // El margen del observador solo marca una zona de proximidad; el header
+            // cambia de lugar cuando el desplazamiento alcanza el final real.
+            atBottomObserved = isAtDocumentBottom() && !returningUpFromBottom;
+        }
+        syncHeader();
+    };
+
+    let endObserver = new IntersectionObserver(handleEndIntersection, {
         threshold: 0,
+        // Escritorio detecta la zona reservada; ambos modos validan el final real.
         rootMargin: `0px 0px ${bottomTriggerDistance}px 0px`
     });
+
     endObserver.observe(pageEnd);
-});
 
-// En cuanto empieza a subir, devuelve el header arriba sin esperar a salir del margen.
-window.addEventListener("scroll", () => {
-    const currentScrollPosition = window.scrollY;
-    const scrollingUp = currentScrollPosition < previousScrollPosition;
-    const scrollingDown = currentScrollPosition > previousScrollPosition;
-    previousScrollPosition = currentScrollPosition;
+    mobileNavbarQuery.addEventListener("change", event => {
+        setMobileCompact(event.matches && window.scrollY > 70);
+        bottomTriggerDistance = event.matches ? 0 : pageBottomSpace.offsetHeight;
+        endObserver.disconnect();
+        endObserver = new IntersectionObserver(handleEndIntersection, {
+            threshold: 0,
+            rootMargin: `0px 0px ${bottomTriggerDistance}px 0px`
+        });
+        endObserver.observe(pageEnd);
+    });
 
-    setMobileCompact(mobileNavbarQuery.matches && currentScrollPosition > 70);
+    // En cuanto empieza a subir, devuelve el header arriba sin esperar a salir del margen.
+    window.addEventListener("scroll", () => {
+        const currentScrollPosition = window.scrollY;
+        const scrollingUp = currentScrollPosition < previousScrollPosition;
+        const scrollingDown = currentScrollPosition > previousScrollPosition;
+        previousScrollPosition = currentScrollPosition;
 
-    if (mobileNavbarQuery.matches && siteHeader.classList.contains("mobile-menu-open")) {
-        const isLeavingBottom = siteHeader.classList.contains("at-bottom") && scrollingUp;
-        const isStillInDocumentFlow = !siteHeader.classList.contains("at-bottom");
-        if (isLeavingBottom || isStillInDocumentFlow) setMobileMenuOpen(false);
-    }
+        setMobileCompact(mobileNavbarQuery.matches && currentScrollPosition > 70);
 
-    if (scrollingUp && (atBottomObserved || siteHeader.classList.contains("at-bottom"))) {
-        returningUpFromBottom = true;
-        atBottomObserved = false;
-        syncHeader();
-        return;
-    }
+        if (mobileNavbarQuery.matches && siteHeader.classList.contains("mobile-menu-open")) {
+            const isLeavingBottom = siteHeader.classList.contains("at-bottom") && scrollingUp;
+            const isStillInDocumentFlow = !siteHeader.classList.contains("at-bottom");
+            if (isLeavingBottom || isStillInDocumentFlow) setMobileMenuOpen(false);
+        }
 
-    if (mobileNavbarQuery.matches) {
-        const reachedDocumentBottom = isAtDocumentBottom();
-
-        if (!reachedDocumentBottom) {
-            returningUpFromBottom = false;
-        } else if (!returningUpFromBottom) {
-            atBottomObserved = true;
+        if (scrollingUp && (atBottomObserved || siteHeader.classList.contains("at-bottom"))) {
+            returningUpFromBottom = true;
+            atBottomObserved = false;
             syncHeader();
-        } else if (scrollingDown) {
-            returningUpFromBottom = false;
+            return;
+        }
+
+        if (mobileNavbarQuery.matches) {
+            const reachedDocumentBottom = isAtDocumentBottom();
+
+            if (!reachedDocumentBottom) {
+                returningUpFromBottom = false;
+            } else if (!returningUpFromBottom) {
+                atBottomObserved = true;
+                syncHeader();
+            } else if (scrollingDown) {
+                returningUpFromBottom = false;
+                atBottomObserved = true;
+                syncHeader();
+            }
+        } else if (scrollingDown && isAtDocumentBottom()) {
+            if (returningUpFromBottom) {
+                returningUpFromBottom = false;
+            }
             atBottomObserved = true;
             syncHeader();
         }
-    } else if (scrollingDown && isAtDocumentBottom()) {
-        if (returningUpFromBottom) {
-            returningUpFromBottom = false;
-        }
-        atBottomObserved = true;
-        syncHeader();
-    }
-}, { passive: true });
+    }, { passive: true });
+}
+
 // FILTROS DE LA PÁGINA DE PERSONAS
 
 const peopleGrid = document.getElementById("people-grid");

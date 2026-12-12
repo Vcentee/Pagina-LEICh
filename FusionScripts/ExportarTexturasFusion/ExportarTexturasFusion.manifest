@@ -1,0 +1,12 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "id": "c42d31ce-5faa-4822-8d9d-3b13432d6a7c",
+  "author": "Codex",
+  "description": {
+      "": "Copia los mapas de imagen de las apariencias usadas en el diseño activo, sin modificar ni guardar el diseño."
+  },
+  "version": "1.0",
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

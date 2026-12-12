@@ -1,0 +1,14 @@
+Extractor de texturas de apariencias de Fusion
+
+1. Abre en Fusion el diseño cuyos mapas quieras extraer.
+2. Ve a UTILITIES > Add-Ins > Scripts and Add-Ins.
+3. En la pestana Scripts, pulsa + y selecciona:
+   ExportarTexturasFusion.py
+   dentro de esta carpeta.
+4. Selecciona "ExportarTexturasFusion" y pulsa Run.
+5. El script copia los mapas en Objetos/Prueba/Prueba_texturas_extraidas.
+
+El script copia los mapas de color, normal y rugosidad que Fusion exponga por API,
+y crea informe_texturas.json con la correspondencia por apariencia.
+
+El script solo consulta el diseño activo. No modifica ni guarda el diseño.

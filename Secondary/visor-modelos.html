@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor de Modelos - LEIC Hidráulica</title>
+
+    <!-- Conexión con CSS -->
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("leic-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            // El sitio conserva el tema claro si el almacenamiento no está disponible.
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+<style>
+.digital-page{max-width:1440px;margin:0 auto;padding:28px clamp(16px,3vw,42px) 56px;color:var(--color-text-primary)}
+.digital-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:6px 0 22px}
+.digital-heading h1{margin:0 0 8px;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.08}
+.digital-heading p{margin:0;color:var(--color-text-muted);max-width:720px;line-height:1.55}
+.digital-kicker{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-brand-primary);font-weight:750;margin-bottom:10px}
+.digital-card{border:1px solid var(--color-border);background:var(--color-surface);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(26,42,31,.08)}
+.digital-toolbar{min-height:58px;padding:12px 16px;border-bottom:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--color-surface)}
+.digital-model-label{display:flex;align-items:center;gap:10px;font-weight:700}.digital-model-dot{width:10px;height:10px;border-radius:50%;background:#46a966;box-shadow:0 0 0 4px rgba(70,169,102,.13)}
+.digital-toolbar-actions{display:flex;flex-wrap:wrap;gap:8px}.digital-btn{border:1px solid var(--color-border);border-radius:9px;background:var(--color-surface);color:var(--color-text-primary);font:inherit;font-size:.86rem;padding:8px 11px;cursor:pointer;transition:.18s ease}.digital-btn:hover{border-color:var(--color-brand-primary);color:var(--color-brand-strong)}.digital-btn[aria-pressed="true"]{background:var(--color-brand-soft);border-color:var(--color-brand-soft-border);color:var(--color-brand-strong)}
+.digital-workspace{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr) minmax(235px,300px);min-height:590px}
+.digital-sidebar{padding:18px 16px;background:var(--color-page-subtle);min-width:0}.digital-sidebar.left{border-right:1px solid var(--color-border)}.digital-sidebar.right{border-left:1px solid var(--color-border)}
+.digital-side-title{margin:0 0 5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--color-text-muted)}.digital-side-subtitle{font-size:.83rem;color:var(--color-text-muted);line-height:1.45;margin:0 0 16px}
+.digital-body-list{display:grid;gap:8px}.digital-body-row{display:grid;grid-template-columns:20px 28px 1fr;align-items:center;gap:9px;padding:10px 9px;border:1px solid transparent;border-radius:11px;cursor:pointer;transition:.18s ease}.digital-body-row:hover{background:var(--color-surface);border-color:var(--color-border)}.digital-body-row.selected{background:var(--color-surface);border-color:var(--color-brand-primary);box-shadow:0 2px 9px rgba(32,146,76,.09)}.digital-body-row input{accent-color:var(--color-brand-primary);width:16px;height:16px;margin:0;cursor:pointer}.digital-swatch{width:24px;height:24px;border-radius:7px;border:1px solid rgba(0,0,0,.13);box-shadow:inset 0 1px 3px rgba(255,255,255,.35)}.digital-body-name{font-weight:700;font-size:.9rem}.digital-body-material{font-size:.76rem;color:var(--color-text-muted);margin-top:2px}
+.digital-view{position:relative;min-width:0;min-height:590px;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f0f4f1 59%,#e9efeb 100%);overflow:hidden}.digital-view canvas{display:block;width:100%;height:100%;outline:none}.digital-view-badge{position:absolute;z-index:1;top:14px;left:14px;padding:7px 10px;border:1px solid rgba(60,80,66,.13);border-radius:8px;background:rgba(255,255,255,.8);color:#526157;font-size:.76rem;backdrop-filter:blur(8px);pointer-events:none}.digital-view-help{position:absolute;z-index:1;bottom:13px;left:14px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.74);color:#617067;font-size:.74rem;pointer-events:none}.digital-loader{position:absolute;inset:0;display:grid;place-items:center;color:#526157;font-size:.95rem;background:rgba(244,247,244,.75);z-index:3;transition:opacity .25s}.digital-loader.hidden{opacity:0;pointer-events:none}.digital-error{color:#9b3333;max-width:420px;text-align:center;line-height:1.5;padding:20px}
+.digital-property-name{font-size:1.2rem;margin:0 0 4px}.digital-property-material{color:var(--color-text-muted);font-size:.88rem;margin:0 0 18px}.digital-props{display:grid;gap:0;margin:0}.digital-prop{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--color-border);font-size:.83rem}.digital-prop dt{color:var(--color-text-muted)}.digital-prop dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.digital-appearance{margin-top:17px;padding:12px;border-radius:11px;background:var(--color-surface);border:1px solid var(--color-border);font-size:.82rem;line-height:1.5}.digital-appearance strong{display:block;margin-bottom:3px}.digital-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--color-border);font-size:.78rem;color:var(--color-text-muted);line-height:1.55}.digital-legend{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--color-text-muted);font-size:.76rem}.digital-legend-mark{width:8px;height:8px;border-radius:50%;background:#46a966}
+@media(max-width:1050px){.digital-workspace{grid-template-columns:220px minmax(0,1fr)}.digital-sidebar.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--color-border);display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.digital-sidebar.right>.digital-side-title,.digital-sidebar.right>.digital-property-name,.digital-sidebar.right>.digital-property-material{grid-column:1/-1}.digital-sidebar.right .digital-appearance{align-self:start;margin-top:0}.digital-view,.digital-workspace{min-height:540px}}
+@media(max-width:680px){.digital-page{padding:22px 12px 38px}.digital-heading{display:block}.digital-workspace{display:flex;flex-direction:column}.digital-sidebar.left{border-right:0;border-bottom:1px solid var(--color-border)}.digital-body-list{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.digital-view{order:2;min-height:430px}.digital-sidebar.right{order:3;display:block;border-top:1px solid var(--color-border)}.digital-toolbar{align-items:flex-start;flex-direction:column}.digital-toolbar-actions{width:100%}.digital-btn{flex:1}.digital-view-help{max-width:calc(100% - 28px)}}
+</style>
+<style>
+.digital-roughness-control{margin-top:10px;padding:12px;border:1px solid var(--color-border);border-radius:11px;background:var(--color-surface);font-size:.82rem;line-height:1.45}
+.digital-roughness-control[hidden]{display:none}
+.digital-roughness-heading{display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.digital-roughness-control input{display:block;width:100%;margin:10px 0 5px;accent-color:var(--color-brand-primary)}
+.digital-roughness-control small{display:block;color:var(--color-text-muted)}
+@media(max-width:1050px){.digital-roughness-control{grid-column:1/-1}}
+.digital-package-input{display:none}
+.digital-load-btn{white-space:nowrap}
+.digital-package-tools{display:flex;gap:8px;margin-bottom:14px}
+.digital-package-help{margin:0 0 14px;padding:11px 12px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);font-size:.78rem;line-height:1.5;color:var(--color-text-muted)}
+.digital-package-help strong{display:block;color:var(--color-text-primary);margin-bottom:3px}
+.digital-package-name{font-size:.84rem;color:var(--color-text-muted);font-weight:550}
+.digital-model-select{max-width:min(280px,38vw);font-weight:650}
+.digital-local-tools[hidden]{display:none}
+@media(max-width:760px){.digital-toolbar{align-items:flex-start;flex-direction:column}.digital-toolbar-actions{flex-wrap:wrap}.digital-workspace{grid-template-columns:1fr}.digital-sidebar.left,.digital-sidebar.right{border:0;border-bottom:1px solid var(--color-border)}}
+</style>
+</head>
+
+<body>
+
+    <!-- CONTENEDOR DEL HEADER -->
+    <div class="site-header" id="site-header">
+
+        <!-- FRANJA INSTITUCIONAL -->
+        <div class="institutional-bar">
+
+            <!-- LOGO INSTITUCIONAL -->
+            <a href="https://eic.pucv.cl/" class="institutional-logo" aria-label="Página de inicio">
+                <img src="../Images/EIC PUCV.svg" alt="Escuela de Ingeniería Civil PUCV" class="logo-full">
+                <img src="../Images/EIC.svg" alt="EIC" class="logo-compact">
+            </a>
+
+            <!-- REDES SOCIALES -->
+            <div class="institutional-socials">
+
+                <a href="https://www.instagram.com/ingenieriacivilpucv/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="institutional-social">
+                    <img src="../Icons/instagram.svg" alt="">
+                </a>
+
+                <a href="https://x.com/eic_pucv" target="_blank" rel="noopener noreferrer" aria-label="X" class="institutional-social">
+                    <img src="../Icons/x.svg" alt="">
+                </a>
+
+                <a href="https://www.facebook.com/pucv.eic" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="institutional-social">
+                    <img src="../Icons/facebook.svg" alt="">
+                </a>
+
+                <a href="https://www.linkedin.com/company/ingenieriacivilpucv/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="institutional-social">
+                    <img src="../Icons/linkedin.svg" alt="">
+                </a>
+                <button class="institutional-social theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- NAVBAR -->
+        <header class="navbar" id="navbar">
+
+            <div class="navbar-fluid">
+                <div class="fluid-longitudinal fluid-longitudinal-one"></div>
+                <div class="fluid-longitudinal fluid-longitudinal-two"></div>
+                <div class="fluid-longitudinal fluid-longitudinal-three"></div>
+            </div>
+
+            <nav class="nav-links" id="nav-links">
+
+                <div class="nav-side nav-left">
+
+                    <div class="nav-group team-group">
+                        <div class="nav-group-items">
+
+                            <a href="equipo.html" class="nav-item">
+                                <img src="../Icons/box.svg" alt="" class="nav-icon">
+                                <span>Equipo in Situ</span>
+                            </a>
+
+                            <a href="gemelos.html" class="nav-item">
+                                <img src="../Icons/box-dashed.svg" alt="" class="nav-icon">
+                                <span>Gemelos Digitales</span>
+                            </a>
+
+                            <a href="generador.html" class="nav-item" aria-label="Generador de Modelos">
+                                <img src="../Icons/box-wrench.svg" alt="" class="nav-icon">
+                                <span>Generador de Modelos</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="nav-group">
+                        <a href="investigacion.html" class="nav-item">
+                            <img src="../Icons/book-open.svg" alt="" class="nav-icon">
+                            <span>Investigación</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="nav-group nav-center">
+                    <a href="../index.html" class="nav-item">
+                        <img src="../Icons/house.svg" alt="" class="nav-icon">
+                        <span>Inicio</span>
+                    </a>
+                </div>
+
+                <div class="nav-side nav-right">
+
+                    <div class="nav-group">
+                        <a href="personas.html" class="nav-item">
+                            <img src="../Icons/user-group.svg" alt="" class="nav-icon">
+                            <span>Personas</span>
+                        </a>
+                    </div>
+
+                    <!-- CONTACTO -->
+                    <div class="nav-group">
+                        <a href="contacto.html" class="nav-item">
+                            <img src="../Icons/send.svg" alt="" class="nav-icon">
+                            <span>Contacto</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </nav>
+        </header>
+    </div>
+
+    <!-- CONTENIDO DE LA PÁGINA -->
+    <main class="digital-page">
+  <div class="digital-heading">
+    <div><div class="digital-kicker">Laboratorio · configuración de modelos</div><h1 id="viewerTitle">Generador de Modelos</h1><p id="viewerIntro">Selecciona la carpeta del modelo que quieres explorar. El visor reconocerá sus cuerpos y, si están incluidos, sus propiedades y mapas de apariencia.</p></div>
+  </div>
+  <section class="digital-card" aria-label="Visor de modelos Fusion">
+    <div class="digital-toolbar">
+      <div class="digital-model-label"><span class="digital-model-dot"></span><span class="digital-package-name" id="packageName">Selecciona una carpeta</span></div>
+      <div class="digital-toolbar-actions">
+        <button class="digital-btn" id="view3d" type="button" aria-pressed="true">Vista 3D</button>
+        <button class="digital-btn" id="viewSide" type="button" aria-pressed="false">Vista lateral</button>
+        <button class="digital-btn" id="toggleGrid" type="button" aria-pressed="true">Cuadrícula</button>
+        <button class="digital-btn" id="resetCamera" type="button">Restablecer vista</button>
+      </div>
+    </div>
+    <div class="digital-workspace">
+      <aside class="digital-sidebar left">
+        <h2 class="digital-side-title">Cuerpos del modelo</h2>
+        <p class="digital-side-subtitle">Activa o desactiva cuerpos. Selecciona uno para revisar sus datos.</p>
+        <div class="digital-package-help"><strong>Cargar un modelo</strong>Elige una carpeta con un modelo GLB y, opcionalmente, su informe de Fusion y mapas de textura. Usa una carpeta por modelo.</div>
+        <div class="digital-package-tools" id="packageTools"><button class="digital-btn" id="loadPackage" type="button">Elegir carpeta del modelo</button><input class="digital-package-input" id="packageFiles" type="file" webkitdirectory directory multiple accept=".glb,.obj,.json,.png,.jpg,.jpeg,.webp,.mtl"></div>
+        <div class="digital-body-list" id="bodyList"><div class="digital-side-subtitle">Los cuerpos aparecerán al cargar un modelo.</div></div>
+        <div class="digital-legend"><span class="digital-legend-mark"></span> Geometría y apariencias del paquete</div>
+      </aside>
+      <div class="digital-view" id="modelView" aria-label="Vista interactiva del modelo 3D">
+        <div class="digital-view-badge" id="viewBadge">Vista 3D · órbita libre</div>
+        <div class="digital-view-help">Arrastra para girar · rueda para acercar · clic en un cuerpo para seleccionarlo</div>
+        <div class="digital-loader" id="loaderStatus">Selecciona una carpeta para comenzar.</div>
+      </div>
+      <aside class="digital-sidebar right">
+        <h2 class="digital-side-title">Propiedades recuperadas</h2>
+        <h3 class="digital-property-name" id="propertyName">Selecciona un cuerpo</h3>
+        <p class="digital-property-material" id="propertyMaterial">—</p>
+        <dl class="digital-props" id="propertyList"></dl>
+        <div class="digital-appearance" id="appearanceInfo"><strong>Apariencia</strong><span>Los datos se cargarán desde el modelo.</span></div>
+        <div class="digital-roughness-control" id="roughnessControl" hidden>
+          <label for="roughnessSlider">
+            <span class="digital-roughness-heading"><span>Rugosidad visual del visor</span><output id="roughnessValue">0,20</output></span>
+            <input id="roughnessSlider" type="range" min="0" max="1" step="0.01" value="0.2">
+          </label>
+          <small id="roughnessHint">Ajuste solo visual; conserva el mapa y el valor de Fusion.</small>
+        </div>
+        <p class="digital-note">Los ajustes del visor son visuales; no cambian Fusion. Si un cuerpo no trae coordenadas UV, el visor proyecta la textura automáticamente y su colocación puede diferir del aspecto original.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-info">
+
+                <div class="footer-location">
+
+                    <a href="https://www.google.com/maps/place/Escuela+de+Ingenier%C3%ADa+Civil+(EIC)+-+PUCV/@-33.0450072,-71.6167749,16z/data=!4m6!3m5!1s0x9689e190ea1c121f:0xf11bef87529b7c86!8m2!3d-33.044713!4d-71.6131344!16s%2Fg%2F11ty4mk9zw?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-map-icon">
+                        <img src="../Icons/Location.svg" alt="Ver ubicación en Google Maps" class="footer-location-icon">
+                    </a>
+
+                    <div class="footer-text">
+
+                        <a href="https://www.google.com/maps/place/Escuela+de+Ingenier%C3%ADa+Civil+(EIC)+-+PUCV/@-33.0450072,-71.6167749,16z/data=!4m6!3m5!1s0x9689e190ea1c121f:0xf11bef87529b7c86!8m2!3d-33.044713!4d-71.6131344!16s%2Fg%2F11ty4mk9zw?hl=en-GB&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-address">
+                            Avenida Brasil #2147, Valparaíso – Chile
+                        </a>
+
+                        <span class="footer-reference">Piso -1, EIC -1-7</span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- MARCADOR DEL FINAL DE LA PÁGINA -->
+    <div id="page-end"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+    <script>
+        if (new URLSearchParams(window.location.search).get("modelo") === "canal-hidraulico") {
+            document.title = "LEIC - Canal Hidráulico";
+            document.getElementById("viewerTitle").textContent = "Canal Hidráulico";
+            document.getElementById("viewerIntro").textContent = "Selecciona la carpeta del Canal Hidráulico para explorar su geometría, sus cuerpos y sus propiedades.";
+            document.getElementById("loadPackage").textContent = "Elegir carpeta del canal";
+        }
+    </script>
+    <script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('modelView');
+const status=document.getElementById('loaderStatus');
+const bodyList=document.getElementById('bodyList');
+const propertyName=document.getElementById('propertyName');
+const propertyMaterial=document.getElementById('propertyMaterial');
+const propertyList=document.getElementById('propertyList');
+const appearanceInfo=document.getElementById('appearanceInfo');
+const roughnessControl=document.getElementById('roughnessControl');
+const roughnessSlider=document.getElementById('roughnessSlider');
+const roughnessValue=document.getElementById('roughnessValue');
+const roughnessHint=document.getElementById('roughnessHint');
+const viewBadge=document.getElementById('viewBadge');
+const packageFilesInput = document.getElementById('packageFiles');
+const packageNameLabel = document.getElementById('packageName');
+const bodies = new Map();
+let selectedBody = null;
+let modelRoot = null;
+let currentView = '3d';
+let activePackage = null;
+let packageFilesByPath = new Map();
+let packageObjectUrls = new Map();
+let bodyManifestByName = new Map();
+const textureLoader = new THREE.TextureLoader();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#edf2ee');
+const camera = new THREE.PerspectiveCamera(38, 1, 0.001, 1000);
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.setAttribute('aria-label','Modelo 3D interactivo');
+renderer.domElement.tabIndex = 0;
+host.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = .075;
+controls.target.set(0, .04, 0);
+controls.minDistance = .03;
+controls.maxDistance = 20;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x84918a, 2.0));
+const keyLight = new THREE.DirectionalLight(0xffffff, 3.1);
+keyLight.position.set(-.7, 1.2, .9);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.bias = -.00008;
+keyLight.shadow.normalBias = .02;
+scene.add(keyLight);
+const fillLight = new THREE.DirectionalLight(0xd9e9ff, 1.45);
+fillLight.position.set(.8, .45, -1.1);
+scene.add(fillLight);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const env = new RoomEnvironment();
+const envTarget = pmrem.fromScene(env, .04);
+scene.environment = envTarget.texture;
+env.dispose();
+pmrem.dispose();
+
+let grid = null;
+let floorY = 0;
+function makeGrid(size) {
+  if (grid) scene.remove(grid);
+  const divisions = 24;
+  grid = new THREE.GridHelper(size, divisions, 0x9caea1, 0xd5ded7);
+  grid.position.y = floorY - size * .002;
+  grid.material.transparent = true;
+  grid.material.opacity = .54;
+  scene.add(grid);
+}
+
+function formatNumber(value, digits=3) {
+  return Number(value).toLocaleString('es-CL',{maximumFractionDigits:digits,minimumFractionDigits:0});
+}
+function userDataFor(object) { return object.userData || {}; }
+function bodyNameFor(object) {
+  for (let node=object; node; node=node.parent) {
+    const name=node.userData?.fusionBodyName;
+    if (name) return name;
+  }
+  return object?.name || '';
+}
+function bodyRecordFor(object) {
+  const data=userDataFor(object);
+  const name=bodyNameFor(object);
+  return bodyManifestByName.get(name) || bodyManifestByName.get(data.id) || {};
+}
+function appearanceFor(object) {
+  const record=bodyRecordFor(object);
+  return record.appearance || record.rendering || null;
+}
+function normalizeColor(value) {
+  if (Array.isArray(value)) {
+    const scale=value.some(channel=>Number(channel)>1) ? 1 : 255;
+    return [Number(value[0]||0)*scale,Number(value[1]||0)*scale,Number(value[2]||0)*scale,Number(value[3]??255)];
+  }
+  if (value && typeof value==='object' && value.red!=null) return [Number(value.red),Number(value.green),Number(value.blue),Number(value.alpha??255)];
+  return null;
+}
+function normalizeAppearance(source) {
+  if (!source) return null;
+  const fusionProperties=source.fusionProperties || source.propiedades_apariencia || [];
+  const props=Object.fromEntries(fusionProperties.filter(item=>item?.id).map(item=>[item.id,item.valor]));
+  const textureSource=source.textures || {};
+  const textures={
+    map:textureSource.map || textureSource.color || textureSource.colorTexture,
+    normalMap:textureSource.normalMap || textureSource.normal || textureSource.normalTexture,
+    roughnessMap:textureSource.roughnessMap || textureSource.roughness || textureSource.roughnessTexture
+  };
+  for (const key of Object.keys(textures)) if (!textures[key]) delete textures[key];
+  const ior=source.ior ?? props.transparent_ior;
+  return {
+    ...source,
+    name:source.name || source.nombre || 'Apariencia Fusion',
+    color:normalizeColor(source.color || source.color_rgba || props.transparent_color || props.surface_albedo),
+    roughness:source.roughness ?? source.rugosidad ?? props.surface_roughness,
+    reflectanceF0:source.reflectanceF0 ?? props.opaque_f0,
+    ior,
+    attenuationDistanceMm:source.attenuationDistanceMm ?? props.transparent_distance,
+    thicknessMm:source.thicknessMm ?? (props.transparent_ior != null ? 5 : undefined),
+    transmission:source.transmission ?? (props.transparent_ior != null ? 1 : undefined),
+    textures
+  };
+}
+function normalizePackageManifest(raw) {
+  bodyManifestByName.clear();
+  if (Array.isArray(raw?.bodies)) {
+    for (const body of raw.bodies) {
+      const appearance=normalizeAppearance(body.appearance || body.rendering || (body.textures ? { ...body, textures:body.textures } : null));
+      const record={...body,appearance};
+      if (body.name) bodyManifestByName.set(body.name,record);
+      if (body.id) bodyManifestByName.set(body.id,record);
+    }
+  }
+  const appearances=raw?.apariencias || raw?.appearances || [];
+  for (const item of appearances) {
+    const properties=item.propiedades_apariencia || item.fusionProperties || [];
+    const propMap=Object.fromEntries(properties.filter(prop=>prop?.id).map(prop=>[prop.id,prop.valor]));
+    const textures={};
+    for (const map of item.mapas || []) {
+      const key={colorTexture:'map',normalTexture:'normalMap',roughnessTexture:'roughnessMap'}[map.tipo];
+      if (key && map.archivo) textures[key]=map.archivo;
+    }
+    const appearance=normalizeAppearance({
+      name:item.nombre,
+      color:item.color_rgba,
+      roughness:item.rugosidad,
+      reflectanceF0:propMap.opaque_f0,
+      ior:propMap.transparent_ior,
+      attenuationDistanceMm:propMap.transparent_distance,
+      textures,
+      fusionProperties:properties
+    });
+    for (const bodyName of item.entidades_que_la_usan || []) {
+      if (!bodyManifestByName.has(bodyName)) bodyManifestByName.set(bodyName,{name:bodyName,physicalMaterial:item.nombre,appearance});
+    }
+  }
+}
+function iorFromF0(f0) {
+  const root = Math.sqrt(Math.min(Math.max(Number(f0), 0), 0.99));
+  return (1 + root) / (1 - root);
+}
+function mmToSceneUnits(value) {
+  const unit=String(activePackage?.geometryUnits || 'm').toLowerCase();
+  const metersPerUnit={m:1, meter:1, meters:1, cm:0.01, mm:0.001, in:0.0254, inch:0.0254}[unit] || 1;
+  return Number(value)/1000/metersPerUnit;
+}
+function selectBody(body) {
+  if (!body) return;
+  selectedBody = body;
+  document.querySelectorAll('.digital-body-row').forEach(row => row.classList.toggle('selected', row.dataset.bodyName === body.name));
+  const data = { ...userDataFor(body), ...bodyRecordFor(body) };
+  const physical = data.physicalProperties || {};
+  propertyName.textContent = data.fusionBodyName || body.name || 'Cuerpo';
+  const rendering = appearanceFor(body);
+  propertyMaterial.textContent = data.physicalMaterial || rendering?.name || 'Material físico no registrado';
+  const rows = [
+    ['Densidad', physical.density_kg_m3 == null ? '—' : `${formatNumber(physical.density_kg_m3,3)} kg/m³`],
+    ['Masa', physical.mass_g == null ? '—' : `${formatNumber(physical.mass_g,3)} g`],
+    ['Volumen', physical.volume_mm3 == null ? '—' : `${formatNumber(physical.volume_mm3,3)} mm³`],
+    ['Área', physical.area_mm2 == null ? '—' : `${formatNumber(physical.area_mm2,3)} mm²`],
+  ];
+  if (rendering?.roughness != null) rows.push(['Rugosidad base (Fusion)', formatNumber(rendering.roughness,2)]);
+  if (rendering?.reflectanceF0 != null) {
+    rows.push(['Reflectancia F0 (Fusion)', formatNumber(rendering.reflectanceF0,4)]);
+    rows.push(['IOR equivalente (visor)', formatNumber(iorFromF0(rendering.reflectanceF0),2)]);
+  }
+  if (rendering?.alpha != null) rows.push(['Alfa del color (Fusion)', `${formatNumber(rendering.alpha * 100,0)} % · no es la transparencia`]);
+  if (rendering?.ior != null) rows.push(['Índice de refracción', formatNumber(rendering.ior,2)]);
+  if (rendering?.attenuationDistanceMm != null) rows.push(['Atenuación del color', `${formatNumber(rendering.attenuationDistanceMm,0)} mm`]);
+  if (rendering?.thicknessMm != null) rows.push(['Espesor óptico (aprox. web)', `${formatNumber(rendering.thicknessMm,0)} mm · ajuste visual`]);
+  if (rendering?.transmission != null) rows.push(['Transmisión representada en web', `${formatNumber(rendering.transmission * 100,0)} %`]);
+  propertyList.replaceChildren(...rows.map(([label,value]) => {
+    const row = document.createElement('div'); row.className='digital-prop';
+    const dt=document.createElement('dt'); dt.textContent=label;
+    const dd=document.createElement('dd'); dd.textContent=value;
+    row.append(dt,dd); return row;
+  }));
+  appearanceInfo.replaceChildren();
+  const strong=document.createElement('strong'); strong.textContent='Apariencia';
+  const span=document.createElement('span');
+  const appearanceLabel=rendering?.name || data.appearanceName || (typeof data.appearance==='string' ? data.appearance : 'Sin apariencia registrada');
+  span.textContent = Object.keys(rendering?.textures || {}).length
+    ? `${appearanceLabel} · mapas de color, relieve y rugosidad`
+    : `${appearanceLabel} · parámetros leídos desde Fusion`;
+  appearanceInfo.append(strong,span);
+  roughnessControl.hidden = rendering?.roughness == null;
+  if (rendering?.roughness != null) {
+    const value = body.userData.visualRoughness ?? rendering.webRoughness ?? rendering.roughness;
+    roughnessSlider.value = String(value);
+    roughnessValue.textContent = formatNumber(value,2);
+    roughnessHint.textContent = `Fusion: ${formatNumber(rendering.roughness,2)} · el mapa permanece activo; este ajuste no modifica Fusion.`;
+  }
+}
+roughnessSlider.addEventListener('input', () => {
+  if (!selectedBody) return;
+  const value = Number(roughnessSlider.value);
+  selectedBody.userData.visualRoughness = value;
+  selectedBody.traverse(object=>{
+    for (const material of object.userData?.fusionAppearanceMaterials || []) material.roughness=value;
+  });
+  roughnessValue.textContent = formatNumber(value,2);
+});
+function makeBodyRow(body) {
+  bodyList.querySelector('.digital-side-subtitle')?.remove();
+  const data = { ...userDataFor(body), ...bodyRecordFor(body) };
+  const appearance = appearanceFor(body);
+  const physicalName = data.physicalMaterial || appearance?.name || 'Material no especificado';
+  const mesh = body.isMesh ? body : body.getObjectByProperty('isMesh', true);
+  let swatch = appearance?.swatch || '#84918a';
+  if (mesh?.material?.color) swatch = `#${mesh.material.color.getHexString()}`;
+  if (appearance?.swatch) swatch = appearance.swatch;
+  const row=document.createElement('div'); row.className='digital-body-row'; row.dataset.bodyName=body.name;
+  const input=document.createElement('input'); input.type='checkbox'; input.checked=true; input.setAttribute('aria-label',`Mostrar ${body.name}`);
+  input.addEventListener('click',event=>event.stopPropagation());
+  input.addEventListener('change',()=>{body.visible=input.checked;});
+  const color=document.createElement('span'); color.className='digital-swatch'; color.style.background=swatch;
+  const label=document.createElement('span');
+  const name=document.createElement('span'); name.className='digital-body-name'; name.textContent=data.fusionBodyName || body.name || 'Cuerpo';
+  const material=document.createElement('span'); material.className='digital-body-material'; material.textContent=physicalName;
+  label.append(name,material); row.append(input,color,label);
+  row.addEventListener('click',()=>selectBody(body));
+  bodyList.append(row);
+  bodies.set(body.name,body);
+}
+
+function frameModel() {
+  if (!modelRoot) return;
+  const bounds = new THREE.Box3().setFromObject(modelRoot);
+  const size = bounds.getSize(new THREE.Vector3());
+  const center = bounds.getCenter(new THREE.Vector3());
+  const radius = Math.max(size.length() * .5, .05);
+  floorY = bounds.min.y;
+  makeGrid(Math.max(radius * 9, .3));
+  controls.target.copy(center);
+  camera.near = Math.max(radius / 1000, .0001);
+  camera.far = radius * 100;
+  camera.updateProjectionMatrix();
+  setCamera('3d', false);
+}
+function setCamera(mode, updateButtons=true) {
+  currentView=mode;
+  if (!modelRoot) return;
+  const bounds=new THREE.Box3().setFromObject(modelRoot);
+  const center=bounds.getCenter(new THREE.Vector3());
+  const radius=Math.max(bounds.getSize(new THREE.Vector3()).length()*.5,.05);
+  const distance=radius*3.6;
+  controls.target.copy(center);
+  if (mode==='side') {
+    camera.position.set(center.x,center.y,center.z+distance*1.7);
+    camera.up.set(0,1,0);
+    viewBadge.textContent='Vista lateral · perfil del canal';
+  } else {
+    camera.position.set(center.x+distance*.95,center.y+distance*.68,center.z+distance*1.15);
+    camera.up.set(0,1,0);
+    viewBadge.textContent='Vista 3D · órbita libre';
+  }
+  camera.lookAt(center);
+  controls.update();
+  if (updateButtons) {
+    document.getElementById('view3d').setAttribute('aria-pressed',String(mode==='3d'));
+    document.getElementById('viewSide').setAttribute('aria-pressed',String(mode==='side'));
+  }
+}
+function resize() {
+  const width=host.clientWidth, height=host.clientHeight;
+  if (!width || !height) return;
+  renderer.setSize(width,height,false);
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+window.addEventListener('resize',resize);
+
+function generateBoxUVs(geometry) {
+  if (geometry.getAttribute('uv')) return;
+  const position = geometry.getAttribute('position');
+  if (!position) return;
+  const normal = geometry.getAttribute('normal');
+  const bounds = new THREE.Box3().setFromBufferAttribute(position);
+  const size = bounds.getSize(new THREE.Vector3());
+  const sx = Math.max(size.x, 1e-8), sy = Math.max(size.y, 1e-8), sz = Math.max(size.z, 1e-8);
+  const uv = new Float32Array(position.count * 2);
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i), y = position.getY(i), z = position.getZ(i);
+    const nx = normal ? Math.abs(normal.getX(i)) : 0;
+    const ny = normal ? Math.abs(normal.getY(i)) : 0;
+    const nz = normal ? Math.abs(normal.getZ(i)) : 1;
+    let u, v;
+    if (nx >= ny && nx >= nz) {
+      u = (z - bounds.min.z) / sz; v = (y - bounds.min.y) / sy;
+    } else if (ny >= nz) {
+      u = (x - bounds.min.x) / sx; v = (z - bounds.min.z) / sz;
+    } else {
+      u = (x - bounds.min.x) / sx; v = (y - bounds.min.y) / sy;
+    }
+    uv[i * 2] = u; uv[i * 2 + 1] = v;
+  }
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
+function findPackageFile(path) {
+  if (!path) return null;
+  const wanted=String(path).replace(/\\/g,'/').toLowerCase();
+  const base=wanted.split('/').pop();
+  for (const [relative,file] of packageFilesByPath) {
+    const candidate=relative.toLowerCase();
+    if (candidate===wanted || candidate.endsWith('/'+wanted)) return file;
+  }
+  for (const file of packageFilesByPath.values()) if (file.name.toLowerCase()===base) return file;
+  return null;
+}
+function packageUrlFor(path) {
+  const file=findPackageFile(path);
+  if (!file) return null;
+  if (!packageObjectUrls.has(file)) packageObjectUrls.set(file,URL.createObjectURL(file));
+  return packageObjectUrls.get(file);
+}
+function loadAppearanceTexture(filename, isColorMap) {
+  const url=packageUrlFor(filename);
+  if (!url) return null;
+  const texture = textureLoader.load(url, undefined, undefined, error => {
+    console.warn(`No se pudo cargar el mapa ${filename}`, error);
+  });
+  texture.name = filename;
+  texture.flipY = false;
+  texture.colorSpace = isColorMap ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+
+function applyFusionAppearance(mesh) {
+  if (!mesh.isMesh) return;
+  const appearance = appearanceFor(mesh);
+  if (!appearance) return;
+  const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  const texturePaths=appearance.textures || {};
+  const maps={
+    map:loadAppearanceTexture(texturePaths.map,true),
+    normalMap:loadAppearanceTexture(texturePaths.normalMap,false),
+    roughnessMap:loadAppearanceTexture(texturePaths.roughnessMap,false)
+  };
+  const hasTexture=Object.values(maps).some(Boolean);
+  if (hasTexture) generateBoxUVs(mesh.geometry);
+  const color=appearance.color ? new THREE.Color().setRGB(appearance.color[0]/255,appearance.color[1]/255,appearance.color[2]/255,THREE.SRGBColorSpace) : null;
+  const isGlass=Number(appearance.transmission||0)>0;
+  const initialRoughness=appearance.webRoughness ?? appearance.roughness;
+  const physicalMaterials=materials.map(source=>{
+    const material=new THREE.MeshPhysicalMaterial({
+      name:source.name || appearance.name,
+      color:(hasTexture || isGlass) ? 0xffffff : (color || source.color || 0xffffff),
+      metalness:source.metalness ?? 0,
+      roughness:initialRoughness ?? source.roughness ?? 0.65,
+      ior:appearance.ior ?? (appearance.reflectanceF0==null ? (source.ior||1.5) : iorFromF0(appearance.reflectanceF0)),
+      transmission:isGlass ? Number(appearance.transmission) : (source.transmission||0),
+      thickness:appearance.thicknessMm ? mmToSceneUnits(appearance.thicknessMm) : (source.thickness||0),
+      attenuationColor:isGlass ? (color || source.attenuationColor || 0xffffff) : source.attenuationColor,
+      attenuationDistance:appearance.attenuationDistanceMm ? mmToSceneUnits(appearance.attenuationDistanceMm) : source.attenuationDistance,
+      map:maps.map || source.map || null,
+      normalMap:maps.normalMap || source.normalMap || null,
+      roughnessMap:maps.roughnessMap || source.roughnessMap || null,
+      alphaMap:source.alphaMap || null,
+      side:source.side ?? THREE.DoubleSide,
+      vertexColors:source.vertexColors || false,
+      flatShading:source.flatShading || false,
+      transparent:isGlass || source.transparent || false,
+      opacity:source.opacity ?? 1,
+      envMap:source.envMap || null,
+      envMapIntensity:source.envMapIntensity ?? 1.15
+    });
+    if(source.normalScale) material.normalScale.copy(source.normalScale);
+    return material;
+  });
+  mesh.material=Array.isArray(mesh.material) ? physicalMaterials : physicalMaterials[0];
+  mesh.userData.fusionAppearanceMaterials=physicalMaterials;
+  mesh.userData.visualRoughness=initialRoughness ?? physicalMaterials[0]?.roughness ?? 0.65;
+}
+
+function clearLoadedPackage() {
+  if (modelRoot) scene.remove(modelRoot);
+  for (const url of packageObjectUrls.values()) URL.revokeObjectURL(url);
+  packageObjectUrls.clear();
+  packageFilesByPath.clear();
+  bodyManifestByName.clear();
+  activePackage=null;
+  bodies.clear();
+  selectedBody=null;
+  modelRoot=null;
+  bodyList.replaceChildren();
+  propertyName.textContent='Selecciona un cuerpo';
+  propertyMaterial.textContent='—';
+  propertyList.replaceChildren();
+  appearanceInfo.textContent='Los datos se cargarán desde el paquete.';
+  roughnessControl.hidden=true;
+}
+function relativeFilePath(file) { return (file.webkitRelativePath || file.name).replace(/\\/g,'/'); }
+function parseGlbBuffer(buffer) {
+  return new Promise(async (resolve,reject)=>{
+    try { new GLTFLoader().parse(buffer,'',resolve,reject); }
+    catch(error) { reject(error); }
+  });
+}
+function hasBodyAncestor(object) {
+  for(let node=object.parent;node;node=node.parent) if(node.userData?.fusionBodyName) return true;
+  return false;
+}
+function prepareGltfModel(gltf) {
+  modelRoot=gltf.scene;
+  const bodyNodes=[];
+  modelRoot.traverse(object=>{
+    if(object.isMesh){
+      object.castShadow=true;
+      object.receiveShadow=true;
+      const mats=Array.isArray(object.material)?object.material:[object.material];
+      for(const material of mats) if(material) material.side=THREE.DoubleSide;
+      applyFusionAppearance(object);
+    }
+    if(object.userData?.fusionBodyName || (object.isMesh && object.name && !hasBodyAncestor(object))) bodyNodes.push(object);
+  });
+  for(const body of bodyNodes) makeBodyRow(body);
+}
+async function prepareObjModel(objFiles=[]) {
+  const entries=activePackage?.bodies || [];
+  modelRoot=new THREE.Group();
+  const remaining=new Set(objFiles);
+  for(const record of entries){
+    if(!record.meshFile) continue;
+    const file=findPackageFile(record.meshFile);
+    if(!file) continue;
+    remaining.delete(file);
+    const text=await file.text();
+    const parsed=new OBJLoader().parse(text);
+    const body=new THREE.Group();
+    body.name=record.id || record.name || `Cuerpo ${modelRoot.children.length+1}`;
+    body.userData={...record,fusionBodyName:record.name || body.name};
+    parsed.traverse(object=>{
+      if(!object.isMesh) return;
+      object.castShadow=true;
+      object.receiveShadow=true;
+      object.userData={...object.userData,fusionBodyName:body.userData.fusionBodyName};
+      applyFusionAppearance(object);
+    });
+    body.add(parsed);
+    modelRoot.add(body);
+    makeBodyRow(body);
+  }
+  for(const file of remaining){
+    const parsed=new OBJLoader().parse(await file.text());
+    const body=new THREE.Group();
+    body.name=file.name.replace(/\.obj$/i,'');
+    body.userData.fusionBodyName=body.name;
+    parsed.traverse(object=>{
+      if(object.isMesh){object.castShadow=true;object.receiveShadow=true;object.userData.fusionBodyName=body.name;applyFusionAppearance(object);}
+    });
+    body.add(parsed);
+    modelRoot.add(body);
+    makeBodyRow(body);
+  }
+}
+async function finishModelLoad(label) {
+  scene.add(modelRoot);
+  frameModel();
+  resize();
+  const first=bodies.values().next().value;
+  if(first) selectBody(first);
+  packageNameLabel.textContent=label;
+  status.classList.add('hidden');
+}
+async function loadPackage(files) {
+  if(!files.length) return;
+  clearLoadedPackage();
+  status.classList.remove('hidden');
+  status.textContent='Leyendo carpeta seleccionada…';
+  for(const file of files) packageFilesByPath.set(relativeFilePath(file),file);
+  const manifestFile=files.find(file=>/^gemelo_web\.json$/i.test(file.name))
+    || files.find(file=>/^manifest\.json$/i.test(file.name))
+    || files.find(file=>/^informe_texturas\.json$/i.test(file.name));
+  try {
+    activePackage=manifestFile ? JSON.parse(await manifestFile.text()) : null;
+    if(activePackage) normalizePackageManifest(activePackage);
+    const glb=files.find(file=>/\.glb$/i.test(file.name));
+    const objs=files.filter(file=>/\.obj$/i.test(file.name));
+    if(glb){
+      const gltf=await parseGlbBuffer(await glb.arrayBuffer());
+      prepareGltfModel(gltf);
+      await finishModelLoad(activePackage?.designName || activePackage?.document || glb.name);
+    }else if(objs.length){
+      await prepareObjModel(objs);
+      await finishModelLoad(activePackage?.designName || 'Modelo OBJ desde Fusion');
+    }else{
+      throw new Error('La carpeta no contiene un archivo .glb ni geometría .obj exportada por cuerpo.');
+    }
+  }catch(error){
+    console.error(error);
+    status.textContent=`No se pudo abrir la carpeta: ${error.message || error}`;
+    packageNameLabel.textContent='Error al cargar el paquete';
+  }
+}
+function initializeModel() {
+  status.textContent='Selecciona la carpeta del modelo para comenzar.';
+}
+document.getElementById('loadPackage').addEventListener('click',()=>packageFilesInput.click());
+packageFilesInput.addEventListener('change',event=>{
+  const files=Array.from(event.target.files || []);
+  event.target.value='';
+  loadPackage(files);
+});
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('click',event=>{
+  if (!modelRoot || controls.dragging) return;
+  const rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hit=raycaster.intersectObject(modelRoot,true).find(item=>item.object.visible);
+  if (!hit) return;
+  let object=hit.object;
+  while (object && !bodies.has(object.name)) object=object.parent;
+  if (object) selectBody(object);
+});
+
+document.getElementById('view3d').addEventListener('click',()=>setCamera('3d'));
+document.getElementById('viewSide').addEventListener('click',()=>setCamera('side'));
+document.getElementById('resetCamera').addEventListener('click',()=>setCamera(currentView));
+document.getElementById('toggleGrid').addEventListener('click',event=>{
+  grid.visible=!grid.visible; event.currentTarget.setAttribute('aria-pressed',String(grid.visible));
+});
+
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
+animate();
+initializeModel();
+</script>
+
+    <!-- Conexión con JavaScript -->
+    <script src="../script.js"></script>
+
+</body>
+</html>
+

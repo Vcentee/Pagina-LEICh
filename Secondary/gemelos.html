@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEIC - Gemelos Digitales</title>
+    <title>Gemelos Digitales - LEIC Hidráulica</title>
 
     <!-- Conexión con CSS -->
     <script>
@@ -18,6 +18,52 @@
         }
     </script>
     <link rel="stylesheet" href="../style.css">
+    <style>
+        .digital-model-intro .digital-model-link {
+            align-self: center;
+            min-height: 44px;
+            margin: 0 0 20px;
+            padding: 5px 16px 5px 6px;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .digital-model-link.contact-option-card .contact-option-icon {
+            width: 34px;
+            height: 34px;
+            flex-basis: 34px;
+            margin: 0;
+        }
+
+        .digital-model-link .contact-people-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .digital-model-link:hover .contact-people-icon,
+        .digital-model-link:focus-visible .contact-people-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .digital-model-intro .digital-model-link,
+            .digital-model-link.contact-option-card .contact-option-icon {
+                transition: none;
+                transform: none;
+            }
+
+            .digital-model-link:hover .contact-people-icon,
+            .digital-model-link:focus-visible .contact-people-icon {
+                animation: none;
+                color: var(--color-brand-primary);
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -84,6 +130,11 @@
                                 <span>Gemelos Digitales</span>
                             </a>
 
+                            <a href="generador.html" class="nav-item" aria-label="Generador de Modelos">
+                                <img src="../Icons/box-wrench.svg" alt="" class="nav-icon">
+                                <span>Generador de Modelos</span>
+                            </a>
+
                         </div>
                     </div>
 
@@ -127,18 +178,122 @@
     </div>
 
     <!-- CONTENIDO DE LA PÁGINA -->
-    <main>
+    <main class="contact-options-page digital-catalog-page">
+        <header class="contact-options-heading">
+            <h1>Explora y configura los modelos digitales del laboratorio.</h1>
+        </header>
 
-        <section class="section">
-            <h1>Gemelos Digitales</h1>
+        <section class="digital-model-carousel" aria-label="Modelos digitales disponibles">
+            <button class="home-scroll-button digital-carousel-button digital-carousel-button-previous" type="button" data-model-step="-1" aria-label="Modelo anterior" aria-controls="digital-carousel-stage"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m7 7-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+
+            <div class="digital-carousel-stage" id="digital-carousel-stage" aria-live="polite">
+                <article class="digital-model-card digital-model-card-canal" data-digital-slide="0" aria-labelledby="canal-hidraulico-title">
+                    <div class="digital-model-presentation">
+                    <div class="digital-model-video canal-demonstration" id="canal-demonstration" role="region" aria-label="Demostración animada del canal hidráulico: perfil 2D y vista isométrica 3D"></div>
+
+                    <div class="digital-model-intro">
+                        <h2 id="canal-hidraulico-title">Canal Hidraulico</h2>
+                        <p class="digital-model-description">Canal rectangular de 10 m de largo, con una sección cuadrada de 36 cm de ancho. Una bomba recircula el agua desde un conjunto de depósitos.</p>
+
+                        <a class="contact-option-card contact-option-people digital-model-link" href="generador.html?modelo=canal-hidraulico" aria-label="Configurar el gemelo digital del Canal Hidráulico">
+                            <span class="contact-option-icon" aria-hidden="true">
+                                <svg viewBox="-1 -1 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="contact-people-icon">
+                                    <mask id="canal-hidraulico-wrench-cutout" maskUnits="userSpaceOnUse" x="-1" y="-1" width="32" height="32">
+                                        <rect x="-1" y="-1" width="32" height="32" fill="white" stroke="none" />
+                                        <g transform="translate(12 12) scale(.69)" fill="black" stroke="black" stroke-width="4.9">
+                                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+                                        </g>
+                                    </mask>
+                                    <g mask="url(#canal-hidraulico-wrench-cutout)">
+                                        <path d="M12 12v3" />
+                                        <path d="M12 22v-3" />
+                                        <path d="m18.268 18.732 1.732-1a2 2 0 0 0 1-1.733V14" />
+                                        <path d="M20.7 7 18 8.552" />
+                                        <path d="M21 10V8a2 2 0 0 0-1-1.73l-1.732-1" />
+                                        <path d="M3 10V8a2 2 0 0 1 1-1.73l1.732-1" />
+                                        <path d="M3.3 7 6 8.552" />
+                                        <path d="m5.732 18.732-1.732-1A2 2 0 0 1 3 16v-2" />
+                                        <path d="m9.268 20.732 1.732 1a2 2 0 0 0 2-.002l1.732-.998" />
+                                        <path d="m9.268 3.27 1.732-1a2 2 0 0 1 2 0l1.732 1" />
+                                        <path d="m9.468 10.54 2.533 1.462 2.533-1.463" />
+                                    </g>
+                                    <g transform="translate(12 12) scale(.69)">
+                                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+                                    </g>
+                                </svg>
+                            </span>
+                            <span>Configurar modelo</span>
+                        </a>
+                    </div>
+                    </div>
+
+                    <div class="digital-model-content">
+                        <details class="digital-config-details">
+                            <summary class="digital-config-summary" aria-label="Saber más de su configuración">
+                                <span class="digital-config-label">Saber más de su configuración</span>
+                                <span class="digital-config-toggle" aria-hidden="true"><span>+</span></span>
+                            </summary>
+
+                            <div class="digital-capabilities">
+                                <section class="digital-capability-row" aria-labelledby="capability-dimensions-title">
+                                    <div class="digital-capability-copy">
+                                        <h3 id="capability-dimensions-title">Modelo 2D y 3D del canal</h3>
+                                        <p>La dimensión del modelo limita las formas variacionales disponibles para la simulación.</p>
+                                    </div>
+                                    <div class="digital-capability-video solver-demonstration" role="region" aria-label="Demostración de los modelos 2D y 3D y la configuración del solver">
+                                        <iframe id="solver-demonstration-frame" data-src="generador.html?modelo=canal-hidraulico&amp;demostracion=solver" title="Demostración animada del solver para las vistas 2D y 3D" tabindex="-1" loading="lazy"></iframe>
+                                    </div>
+                                </section>
+
+                                <section class="digital-capability-row" aria-labelledby="capability-elements-title">
+                                    <div class="digital-capability-copy">
+                                        <h3 id="capability-elements-title">Obstáculos</h3>
+                                        <p>Añade o retira compuertas de guillotina y obstáculos, y configura la geometría de cada elemento para representar distintas condiciones dentro del canal.</p>
+                                    </div>
+                                    <div class="digital-capability-video obstacle-demonstration" role="region" aria-label="Demostración de la configuración de guillotinas y obstáculos">
+                                        <iframe id="obstacle-demonstration-frame" data-src="generador.html?modelo=canal-hidraulico&amp;demostracion=obstaculos" title="Demostración animada de los obstáculos del canal" tabindex="-1" loading="lazy"></iframe>
+                                    </div>
+                                </section>
+
+                                <section class="digital-capability-row" aria-labelledby="capability-tanks-title">
+                                    <div class="digital-capability-copy">
+                                        <h3 id="capability-tanks-title">Depósitos Laterales</h3>
+                                        <p>Añade o retira los depósitos laterales para modelar el llenado y vaciado del canal.</p>
+                                    </div>
+                                    <div class="digital-capability-video" role="region" aria-label="Video demostrativo de los depósitos laterales"></div>
+                                </section>
+
+                                <section class="digital-capability-row" aria-labelledby="capability-weir-title">
+                                    <div class="digital-capability-copy">
+                                        <h3 id="capability-weir-title">Compuerta de vertedero</h3>
+                                        <p>Ajusta la altura de la compuerta para modificar la abertura de paso y estudiar cómo cambia el flujo sobre el vertedero.</p>
+                                    </div>
+                                    <div class="digital-capability-video" role="region" aria-label="Video demostrativo del ajuste de la compuerta de vertedero"></div>
+                                </section>
+
+                                <section class="digital-capability-row" aria-labelledby="capability-inlet-title">
+                                    <div class="digital-capability-copy">
+                                        <h3 id="capability-inlet-title">Condiciones de entrada</h3>
+                                        <p>Indica el caudal de ingreso y define la condición de borde aplicada en la entrada del canal para cada escenario simulado.</p>
+                                    </div>
+                                    <div class="digital-capability-video" role="region" aria-label="Video demostrativo de la configuración del caudal"></div>
+                                </section>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+                <article class="digital-model-card digital-model-coming-card" data-digital-slide="1" aria-labelledby="model-coming-title" hidden>
+                    <div class="digital-model-video" role="region" aria-label="Espacio reservado para video de demostración de un próximo modelo"></div>
+                    <div class="digital-model-content digital-model-coming-content">
+                        <h2 id="model-coming-title">Proximamente</h2>
+                        <p class="digital-model-description">Próximamente se incorporarán otros modelos digitales para explorar y configurar.</p>
+                    </div>
+                </article>
+            </div>
+
+            <button class="home-scroll-button digital-carousel-button digital-carousel-button-next" type="button" data-model-step="1" aria-label="Modelo siguiente" aria-controls="digital-carousel-stage"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
         </section>
-
-        <section class="section">
-            <h1>Final de la página</h1>
-        </section>
-
     </main>
-
     <!-- FOOTER -->
     <footer class="site-footer">
 
@@ -172,6 +327,13 @@
 
     <!-- Conexión con JavaScript -->
     <script src="../script.js"></script>
+    <script src="gemelos.js"></script>
+    <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+    </script>
+    <script src="modelo-canal-estatico.js"></script>
+    <script src="demo-canal.js"></script>
 
 </body>
 </html>
+
