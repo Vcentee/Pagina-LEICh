@@ -4745,4 +4745,4 @@ html[data-theme="dark"] .home-contact-link img {
 }
 
 /* Espacio reservado para la futura página de Colaboración. */
-.collaboration-page { min-height: 70vh; background: var(--color-page-background); }
+.collaboration-page { min-height: 70vh; background: var(--color-page-subtle); }
