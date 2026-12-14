@@ -44,11 +44,13 @@
     window.addEventListener("resize", fitActivePresentationVideo, { passive: true });
     window.addEventListener("load", fitActivePresentationVideo, { once: true });
 
-    for (const demoFrame of document.querySelectorAll("#solver-demonstration-frame, #obstacle-demonstration-frame")) {
+    for (const demoFrame of document.querySelectorAll("#model-selector-demonstration-frame, #elements-demonstration-frame, #solver-demonstration-frame, #obstacle-demonstration-frame")) {
         let demoVisible = false;
-        const messageType = demoFrame.id === "solver-demonstration-frame" ? "leich-solver-demonstration" : "leich-obstacle-demonstration";
+        const isPickerDemo = demoFrame.id === "model-selector-demonstration-frame";
+        const isElementsDemo = demoFrame.id === "elements-demonstration-frame";
+        const messageType = isPickerDemo ? "leich-picker-demonstration" : isElementsDemo ? "leich-elements-demonstration" : demoFrame.id === "solver-demonstration-frame" ? "leich-solver-demonstration" : "leich-obstacle-demonstration";
         const syncDemo = () => {
-            demoFrame.contentWindow?.postMessage({ type: messageType, theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", playing: demoVisible && !document.hidden }, "*");
+            demoFrame.contentWindow?.postMessage({ type: messageType, theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", playing: demoVisible && (isPickerDemo || isElementsDemo || !document.hidden) }, "*");
         };
         demoFrame.addEventListener("load", syncDemo);
         new MutationObserver(syncDemo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

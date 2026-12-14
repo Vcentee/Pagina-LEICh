@@ -180,8 +180,50 @@
     <!-- CONTENIDO DE LA PÁGINA -->
     <main class="contact-options-page digital-catalog-page">
         <header class="contact-options-heading">
-            <h1>Explora y configura los modelos digitales del laboratorio.</h1>
+            <h1>Explora qué es un gemelo digital y cómo generar uno.</h1>
         </header>
+
+        <section class="digital-twin-introduction" aria-label="Qué es un gemelo digital">
+            <div class="digital-twin-introduction-lead">
+                <p>Es una representación digital de un sistema físico que reúne su geometría, sus parámetros y datos experimentales para estudiar cómo se comporta.</p>
+            </div>
+            <div class="digital-twin-introduction-context">
+                <p>En ingeniería civil permite explorar escenarios, comparar resultados con ensayos y estudiar cambios antes de aplicarlos al sistema real. En la docencia y la investigación ayuda a visualizar fenómenos, poner a prueba hipótesis y conectar la teoría con la experiencia de laboratorio.</p>
+            </div>
+            <p class="digital-twin-introduction-bridge">Por eso queremos poner a disposición de quienes se interesan en estos temas modelos preconstruidos y configurables, listos para explorar distintos escenarios.</p>
+        </section>
+
+        <section class="digital-generator-introduction" aria-labelledby="digital-generator-heading">
+            <h2 id="digital-generator-heading"><span class="digital-generator-heading-prefix">Cómo usar el</span> <a class="digital-generator-heading-name" href="generador.html"><span class="digital-generator-heading-icon" aria-hidden="true"><img src="../Icons/box-wrench.svg" alt=""></span><span class="digital-generator-heading-text">Generador de Modelos</span></a></h2>
+            <p>El Generador de Modelos permite ajustar distintos gemelos digitales y preparar sus mallas, modelos tridimensionales modificados y código para simulaciones en Firedrake con resultados en archivos .pvd y .vtu.</p>
+        </section>
+
+        <section class="digital-model-selector-showcase" aria-labelledby="digital-selector-heading">
+            <div class="digital-selector-showcase-visual" role="region" aria-label="Demostración animada del selector de modelos">
+                <iframe id="model-selector-demonstration-frame" data-src="generador.html?demostracion=selector" title="Vista del selector de modelos del generador" tabindex="-1" loading="lazy"></iframe>
+            </div>
+            <div class="digital-selector-showcase-fade" aria-hidden="true"></div>
+            <div class="digital-selector-showcase-copy">
+                <div class="digital-selector-showcase-icon" aria-hidden="true"><span class="digital-selector-showcase-icon-mark"><img src="../Icons/box-dashed.svg" alt=""><span class="digital-selector-showcase-play-badge"><svg viewBox="0 0 24 24"><path d="M8 5.4a1.5 1.5 0 0 1 2.25-1.3l10.1 5.9a2.3 2.3 0 0 1 0 4l-10.1 5.9A1.5 1.5 0 0 1 8 18.6z" fill="var(--color-surface)" stroke="var(--color-text-primary)" stroke-width="1.8" stroke-linejoin="round"/></svg></span></span></div>
+                <div class="digital-selector-showcase-content">
+                    <h2 id="digital-selector-heading">Selector de modelos</h2>
+                    <p>Elige el sistema que quieres configurar. Al recorrer las opciones, el espacio de trabajo muestra una vista previa del modelo antes de abrirlo. Actualmente puedes explorar el Canal Hidráulico; los próximos gemelos se incorporarán aquí.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="digital-elements-showcase" aria-labelledby="digital-elements-heading">
+            <div class="digital-elements-showcase-visual" role="region" aria-label="Animación de guillotinas y obstáculos que orbitan y se incorporan al canal">
+                <iframe id="elements-demonstration-frame" data-src="generador.html?modelo=canal-hidraulico&amp;demostracion=elementos" title="Demostración automática de tres elementos incorporados al canal" tabindex="-1" loading="lazy"></iframe>
+            </div>
+            <div class="digital-elements-showcase-copy">
+                <div>
+                    <h2 id="digital-elements-heading">Añadir elementos</h2>
+                    <p>Los elementos giran alrededor del canal y se incorporan en distintos puntos. La secuencia añade una guillotina, un obstáculo y una segunda guillotina para mostrar que un mismo tipo puede repetirse.</p>
+                </div>
+                <span class="digital-selector-showcase-icon" aria-hidden="true"><img src="../Icons/component.svg" alt=""></span>
+            </div>
+        </section>
 
         <section class="digital-model-carousel" aria-label="Modelos digitales disponibles">
             <button class="home-scroll-button digital-carousel-button digital-carousel-button-previous" type="button" data-model-step="-1" aria-label="Modelo anterior" aria-controls="digital-carousel-stage"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m7 7-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
