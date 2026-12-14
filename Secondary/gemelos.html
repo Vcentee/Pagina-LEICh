@@ -163,6 +163,13 @@
                         </a>
                     </div>
 
+                    <div class="nav-group">
+                        <a href="colaboracion.html" class="nav-item">
+                            <img src="../Icons/users-collaboration.svg" alt="" class="nav-icon">
+                            <span>Colaboración</span>
+                        </a>
+                    </div>
+
                     <!-- CONTACTO -->
                     <div class="nav-group">
                         <a href="contacto.html" class="nav-item">
@@ -185,7 +192,7 @@
 
         <section class="digital-twin-introduction" aria-label="Qué es un gemelo digital">
             <div class="digital-twin-introduction-lead">
-                <p>Es una representación digital de un sistema físico que reúne su geometría, sus parámetros y datos experimentales para estudiar cómo se comporta.</p>
+                <p>Un gemelo digital es una representación digital de un sistema físico que reúne su geometría, sus propiedades, parámetros de funcionamiento y datos experimentales. Con esa información se puede simular cómo responde bajo distintas condiciones, comparar las predicciones con las mediciones y ajustar el modelo para describir mejor el sistema real.</p>
             </div>
             <div class="digital-twin-introduction-context">
                 <p>En ingeniería civil permite explorar escenarios, comparar resultados con ensayos y estudiar cambios antes de aplicarlos al sistema real. En la docencia y la investigación ayuda a visualizar fenómenos, poner a prueba hipótesis y conectar la teoría con la experiencia de laboratorio.</p>
@@ -200,32 +207,73 @@
 
         <section class="digital-model-selector-showcase" aria-labelledby="digital-selector-heading">
             <div class="digital-selector-showcase-visual" role="region" aria-label="Demostración animada del selector de modelos">
-                <iframe id="model-selector-demonstration-frame" data-src="generador.html?demostracion=selector" title="Vista del selector de modelos del generador" tabindex="-1" loading="lazy"></iframe>
+                <iframe id="model-selector-demonstration-frame" src="generador.html?demostracion=selector" title="Vista del selector de modelos del generador" tabindex="-1" loading="eager"></iframe>
             </div>
             <div class="digital-selector-showcase-fade" aria-hidden="true"></div>
             <div class="digital-selector-showcase-copy">
                 <div class="digital-selector-showcase-icon" aria-hidden="true"><span class="digital-selector-showcase-icon-mark"><img src="../Icons/box-dashed.svg" alt=""><span class="digital-selector-showcase-play-badge"><svg viewBox="0 0 24 24"><path d="M8 5.4a1.5 1.5 0 0 1 2.25-1.3l10.1 5.9a2.3 2.3 0 0 1 0 4l-10.1 5.9A1.5 1.5 0 0 1 8 18.6z" fill="var(--color-surface)" stroke="var(--color-text-primary)" stroke-width="1.8" stroke-linejoin="round"/></svg></span></span></div>
                 <div class="digital-selector-showcase-content">
                     <h2 id="digital-selector-heading">Selector de modelos</h2>
-                    <p>Elige el sistema que quieres configurar. Al recorrer las opciones, el espacio de trabajo muestra una vista previa del modelo antes de abrirlo. Actualmente puedes explorar el Canal Hidráulico; los próximos gemelos se incorporarán aquí.</p>
+                    <p>Escoge un gemelo digital de base para comenzar a trabajar. Puedes revisar una vista previa de cada modelo y elegir el que quieras adaptar a distintas condiciones y escenarios.</p>
                 </div>
             </div>
         </section>
 
         <section class="digital-elements-showcase" aria-labelledby="digital-elements-heading">
             <div class="digital-elements-showcase-visual" role="region" aria-label="Animación de guillotinas y obstáculos que orbitan y se incorporan al canal">
-                <iframe id="elements-demonstration-frame" data-src="generador.html?modelo=canal-hidraulico&amp;demostracion=elementos" title="Demostración automática de tres elementos incorporados al canal" tabindex="-1" loading="lazy"></iframe>
+                <iframe id="elements-demonstration-frame" src="generador.html?modelo=canal-hidraulico&amp;demostracion=elementos" title="Demostración automática de tres elementos incorporados al canal" tabindex="-1" loading="eager"></iframe>
             </div>
             <div class="digital-elements-showcase-copy">
                 <div>
                     <h2 id="digital-elements-heading">Añadir elementos</h2>
-                    <p>Los elementos giran alrededor del canal y se incorporan en distintos puntos. La secuencia añade una guillotina, un obstáculo y una segunda guillotina para mostrar que un mismo tipo puede repetirse.</p>
+                    <p>Añade obstáculos al gemelo digital de base y ubícalos donde los necesites. Puedes combinar distintos elementos o incorporar varios del mismo tipo para construir nuevas configuraciones.</p>
                 </div>
                 <span class="digital-selector-showcase-icon" aria-hidden="true"><img src="../Icons/component.svg" alt=""></span>
             </div>
         </section>
 
-        <section class="digital-model-carousel" aria-label="Modelos digitales disponibles">
+        <section class="digital-configuration-showcase" aria-labelledby="digital-configuration-heading">
+            <div class="digital-configuration-showcase-visual" role="region" aria-label="Demostración animada de la configuración de la guillotina y los obstáculos">
+                <iframe id="configuration-demonstration-frame" src="generador.html?modelo=canal-hidraulico&amp;demostracion=configuracion" title="Configuración automática de apertura, posición, altura, forma y bases de los elementos" tabindex="-1" loading="eager"></iframe>
+            </div>
+            <div class="digital-configuration-showcase-copy">
+                <span class="digital-selector-showcase-icon" aria-hidden="true"><svg class="component-settings-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs><g id="configuration-heading-gear">
+                        <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </g></defs>
+                    <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/>
+                    <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/>
+                    <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/>
+                    <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/>
+                    <g transform="translate(12 12) scale(.53) translate(-12 -12)">
+                        <use href="#configuration-heading-gear" class="component-gear-shadow" transform="translate(1.7 1.7)"/>
+                        <use href="#configuration-heading-gear" class="component-gear"/>
+                    </g>
+                </svg></span>
+                <div>
+                    <h2 id="digital-configuration-heading">Configurar elementos</h2>
+                    <p>Modifica los elementos añadidos para representar distintas condiciones. Ajusta su posición, extensión y características, y observa cómo cambia el gemelo digital mientras los configuras.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="digital-solver-showcase" aria-labelledby="digital-solver-heading">
+            <div class="digital-solver-showcase-visual" role="region" aria-label="Demostración automática de los controles del solver, las ecuaciones y la malla del canal">
+                <iframe id="solver-showcase-frame" src="generador.html?modelo=canal-hidraulico&amp;demostracion=solver-seccion" title="Ejemplo animado de configuración del solver" tabindex="-1" loading="eager"></iframe>
+            </div>
+            <div class="digital-solver-showcase-copy">
+                <div>
+                    <h2 id="digital-solver-heading">Configurar solver</h2>
+                    <p>Alterna la dimensión del canal y observa las ecuaciones gobernantes disponibles. Escoge el método de resolución, define la discretización temporal cuando corresponda y ajusta la extensión y el tamaño de los elementos de la malla.</p>
+                </div>
+                <span class="digital-selector-showcase-icon" aria-hidden="true"><img src="../Icons/file-braces.svg" alt=""></span>
+            </div>
+        </section>
+
+        <h2 class="digital-models-introduction" id="digital-models-introduction">Estos son los modelos digitales que el laboratorio tiene disponibles. ¡Conócelos!</h2>
+
+        <section class="digital-model-carousel" aria-labelledby="digital-models-introduction">
             <button class="home-scroll-button digital-carousel-button digital-carousel-button-previous" type="button" data-model-step="-1" aria-label="Modelo anterior" aria-controls="digital-carousel-stage"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m7 7-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
 
             <div class="digital-carousel-stage" id="digital-carousel-stage" aria-live="polite">
@@ -280,7 +328,7 @@
                                 <section class="digital-capability-row" aria-labelledby="capability-dimensions-title">
                                     <div class="digital-capability-copy">
                                         <h3 id="capability-dimensions-title">Modelo 2D y 3D del canal</h3>
-                                        <p>La dimensión del modelo limita las formas variacionales disponibles para la simulación.</p>
+                                        <p>En la vista 2D está disponible Saint-Venant 1D; en la vista 3D, Saint-Venant 2D. Próximamente se incorporarán otras ecuaciones gobernantes.</p>
                                     </div>
                                     <div class="digital-capability-video solver-demonstration" role="region" aria-label="Demostración de los modelos 2D y 3D y la configuración del solver">
                                         <iframe id="solver-demonstration-frame" data-src="generador.html?modelo=canal-hidraulico&amp;demostracion=solver" title="Demostración animada del solver para las vistas 2D y 3D" tabindex="-1" loading="lazy"></iframe>
@@ -290,7 +338,7 @@
                                 <section class="digital-capability-row" aria-labelledby="capability-elements-title">
                                     <div class="digital-capability-copy">
                                         <h3 id="capability-elements-title">Obstáculos</h3>
-                                        <p>Añade o retira compuertas de guillotina y obstáculos, y configura la geometría de cada elemento para representar distintas condiciones dentro del canal.</p>
+                                        <p>Incorpora guillotinas con apertura ajustable y obstáculos compuestos por tres bloques. Ajusta su posición y geometría, o añade varias instancias para representar distintas configuraciones del canal.</p>
                                     </div>
                                     <div class="digital-capability-video obstacle-demonstration" role="region" aria-label="Demostración de la configuración de guillotinas y obstáculos">
                                         <iframe id="obstacle-demonstration-frame" data-src="generador.html?modelo=canal-hidraulico&amp;demostracion=obstaculos" title="Demostración animada de los obstáculos del canal" tabindex="-1" loading="lazy"></iframe>

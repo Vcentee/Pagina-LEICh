@@ -9,7 +9,7 @@
     <!-- Conexión con CSS -->
     <script>
         const requestedDemo = new URLSearchParams(window.location.search).get("demostracion");
-        if (window.self !== window.top && ["solver", "obstaculos", "selector", "elementos"].includes(requestedDemo)) document.documentElement.dataset.generatorDemo = requestedDemo;
+        if (window.self !== window.top && ["solver", "solver-seccion", "obstaculos", "selector", "elementos", "configuracion"].includes(requestedDemo)) document.documentElement.dataset.generatorDemo = requestedDemo;
         try {
             const savedTheme = localStorage.getItem("leic-theme");
             if (savedTheme === "light" || savedTheme === "dark") {
@@ -626,6 +626,40 @@ html[data-generator-demo="solver"] .solver-equation-form-option { min-height: 26
 html[data-generator-demo="solver"] .solver-equation-system { gap: 8px; }
 html[data-generator-demo="solver"] .solver-equation-row { font-size: .76rem; line-height: 1.4; column-gap: .28rem; row-gap: .35rem; }
 html[data-generator-demo="solver"] .solver-time-field input { width: 85px; height: 26px; }
+/* Recorrido amplio del solver: controles reales superpuestos a la vista del canal. */
+html[data-generator-demo="solver-seccion"] .generator-header,
+html[data-generator-demo="solver-seccion"] .model-picker,
+html[data-generator-demo="solver-seccion"] .interior-view-control,
+html[data-generator-demo="solver-seccion"] .gate-config-panel,
+html[data-generator-demo="solver-seccion"] .workspace-action-button,
+html[data-generator-demo="solver-seccion"] .component-dock,
+html[data-generator-demo="solver-seccion"] .view-cube-widget,
+html[data-generator-demo="solver-seccion"] .component-focus-toggle { display: none !important; }
+html[data-generator-demo="solver-seccion"] #modelView { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .78; transform: scale(1.16); transform-origin: 64% 43%; }
+html[data-generator-demo="solver-seccion"] #modelView canvas { pointer-events: none; }
+html[data-generator-demo="solver-seccion"] #meshExtentHeading,
+html[data-generator-demo="solver-seccion"] .mesh-extent-panel { display: none; }
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase #meshExtentHeading,
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase .mesh-extent-panel { display: block; }
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase #solverEquationHeading,
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase .solver-problem-carousel,
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase .solver-temporal-section { display: none; }
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase #meshExtentHeading,
+html[data-generator-demo="solver-seccion"] .solver-showcase-mesh-phase .mesh-extent-panel,
+html[data-generator-demo="solver-seccion"] .solver-showcase-equations-return #solverEquationHeading,
+html[data-generator-demo="solver-seccion"] .solver-showcase-equations-return .solver-problem-carousel,
+html[data-generator-demo="solver-seccion"] .solver-showcase-equations-return .solver-temporal-section { animation: solverShowcaseReveal 620ms ease both; }
+@keyframes solverShowcaseReveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+html[data-generator-demo="solver-seccion"] .solver-settings-panel { top: auto; bottom: 4%; left: clamp(24px, 3.5vw, 70px); width: min(48vw, 800px); max-height: 67%; padding: 16px; gap: 10px; overflow-y: auto; pointer-events: none; transform: translateY(8px) scale(.98); transform-origin: left bottom; }
+html[data-generator-demo="solver-seccion"] .solver-settings-panel.is-open { transform: translateY(0) scale(1); pointer-events: none; }
+html[data-generator-demo="solver-seccion"] .solver-problem-card { max-height: none; overflow: visible; }
+html[data-generator-demo="solver-seccion"] .solver-equation-row { font-size: .76rem; }
+@media (max-width: 760px) {
+    html[data-generator-demo="solver-seccion"] #modelView { transform: scale(1.08); transform-origin: center 40%; }
+    html[data-generator-demo="solver-seccion"] .solver-settings-panel { top: auto; bottom: 4%; left: 5%; width: 90%; max-height: 52%; padding: 10px; transform: translateY(8px) scale(.98); }
+    html[data-generator-demo="solver-seccion"] .solver-settings-panel.is-open { transform: translateY(0) scale(1); }
+    html[data-generator-demo="solver-seccion"] .solver-equation-row { font-size: .72rem; }
+}
 @media (max-width: 480px) {
     html[data-generator-demo="solver"] #modelView { height: 23%; }
     html[data-generator-demo="solver"] .solver-settings-panel { top: 23%; }
@@ -655,6 +689,24 @@ html[data-generator-demo="obstaculos"] .component-menu-item + .component-menu-it
 html[data-generator-demo="obstaculos"] .component-menu-add { width: 58px; height: 58px; }
 html[data-generator-demo="obstaculos"] .gate-preview-canvas { width: 100%; height: 100%; }
 html[data-generator-demo="obstaculos"] .component-menu-add.demo-active-control { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand-primary) 22%, transparent); }
+/* Presentación horizontal de los ajustes reales; el recorrido comparte los controles del generador. */
+html[data-generator-demo="configuracion"] .generator-header,
+html[data-generator-demo="configuracion"] .model-picker,
+html[data-generator-demo="configuracion"] .interior-view-control,
+html[data-generator-demo="configuracion"] .solver-settings-panel,
+html[data-generator-demo="configuracion"] .workspace-action-button,
+html[data-generator-demo="configuracion"] .view-cube-widget,
+html[data-generator-demo="configuracion"] .component-dock,
+html[data-generator-demo="configuracion"] .component-focus-toggle { display: none !important; }
+html[data-generator-demo="configuracion"] #modelView canvas { pointer-events: none; }
+html[data-generator-demo="configuracion"] .gate-config-panel { top: 44%; right: clamp(32px, 5vw, 104px); left: auto; width: min(33vw, 560px); max-height: 72%; transform: translate(8px, -50%) scale(.98); transform-origin: right center; pointer-events: none; }
+html[data-generator-demo="configuracion"] .gate-config-panel.is-open { transform: translate(0, -50%) scale(1); pointer-events: none; }
+html[data-generator-demo="configuracion"] .gate-config-content { padding: 0 14px 14px; }
+html[data-generator-demo="configuracion"] .gate-config-heading { padding: 14px 12px 10px; }
+@media (max-width: 760px) {
+    html[data-generator-demo="configuracion"] .gate-config-panel { top: auto; right: 5%; bottom: 5%; left: 5%; width: 90%; max-height: 47%; transform: translateY(8px) scale(.98); }
+    html[data-generator-demo="configuracion"] .gate-config-panel.is-open { transform: translateY(0) scale(1); }
+}
 /* Recorrido del selector dentro de la presentación de Gemelos Digitales. */
 html[data-generator-demo="selector"] .generator-header,
 html[data-generator-demo="selector"] .interior-view-control,
@@ -804,6 +856,13 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
                                 <a href="personas.html" class="nav-item">
                                     <img src="../Icons/user-group.svg" alt="" class="nav-icon">
                                     <span>Personas</span>
+                                </a>
+                            </div>
+
+                            <div class="nav-group">
+                                <a href="colaboracion.html" class="nav-item">
+                                    <img src="../Icons/users-collaboration.svg" alt="" class="nav-icon">
+                                    <span>Colaboración</span>
                                 </a>
                             </div>
 
@@ -1043,10 +1102,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const host = document.getElementById('modelView');
 const solverDemo = document.documentElement.dataset.generatorDemo === 'solver';
-const obstacleDemo = document.documentElement.dataset.generatorDemo === 'obstaculos';
+const solverShowcaseDemo = document.documentElement.dataset.generatorDemo === 'solver-seccion';
+const configurationDemo = document.documentElement.dataset.generatorDemo === 'configuracion';
+const obstacleDemo = document.documentElement.dataset.generatorDemo === 'obstaculos' || configurationDemo;
 const pickerDemo = document.documentElement.dataset.generatorDemo === 'selector';
 const elementsDemo = document.documentElement.dataset.generatorDemo === 'elementos';
-const embeddedDemo = solverDemo || obstacleDemo || pickerDemo || elementsDemo;
+const embeddedDemo = solverDemo || solverShowcaseDemo || obstacleDemo || pickerDemo || elementsDemo;
 const status = document.getElementById('loaderStatus');
 const viewBadge = document.getElementById('viewBadge');
 const scene = new THREE.Scene();
@@ -1150,7 +1211,7 @@ function updateMeshOverlay() {
   const startField = document.getElementById('meshStart');
   const endField = document.getElementById('meshEnd');
   const sizeField = document.getElementById('meshSize');
-  const visible = document.getElementById('meshVisible').checked && !embeddedDemo;
+  const visible = document.getElementById('meshVisible').checked && (!embeddedDemo || solverShowcaseDemo);
   const bounds = cachedModels.canal ? new THREE.Box3().setFromObject(cachedModels.canal) : null;
   const bed = bounds ? getNamedBounds(cachedModels.canal, 'Cuerpo2') || bounds : null;
   const start = startField.value === '' ? NaN : Number(startField.value);
@@ -1178,7 +1239,7 @@ function updateMeshOverlay() {
   if (!visible || selectedProblem.startsWith('coming-soon')) return;
   meshOverlay = new THREE.Group();
   meshOverlay.name = 'Extension_de_malla';
-  const y = bed.max.y + .002;
+  const y = bed.max.y + (solverShowcaseDemo ? .014 : .002);
   const zMin = is2D ? bed.min.z : (bed.min.z + bed.max.z) / 2;
   const lines = [];
   const addLine = (x1, z1, x2, z2) => lines.push(x1, y, z1, x2, y, z2);
@@ -1217,13 +1278,13 @@ function updateMeshOverlay() {
     }
     const points = new THREE.BufferGeometry();
     points.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-    const nodes = new THREE.Points(points, new THREE.PointsMaterial({ color: 0x0b8b43, size: 7, sizeAttenuation: false, depthTest: false }));
+    const nodes = new THREE.Points(points, new THREE.PointsMaterial({ color: solverShowcaseDemo ? 0x7af0a2 : 0x0b8b43, size: solverShowcaseDemo ? 13 : 7, sizeAttenuation: false, depthTest: false }));
     nodes.renderOrder = 12;
     meshOverlay.add(nodes);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
-  const segments = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0x15ad53, depthTest: is2D, depthWrite: false, toneMapped: false }));
+  const segments = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: solverShowcaseDemo ? 0x48d878 : 0x15ad53, depthTest: is2D && !solverShowcaseDemo, depthWrite: false, toneMapped: false }));
   segments.renderOrder = 11;
   meshOverlay.add(segments);
   scene.add(meshOverlay);
@@ -2831,7 +2892,7 @@ function focusComponent(type, instance) {
     componentFocusExitDistance = distance * 2.1;
     setInteriorFadeLevel(100);
     updateComponentFocusButtons();
-    setCamera([.8, .62, 1], `${type === 'gate' ? 'Guillotina' : 'Obstáculo'} ${instance.id}`, true, distance, center, { x: 0, y: -.57 });
+    setCamera([.8, .62, 1], `${type === 'gate' ? 'Guillotina' : 'Obstáculo'} ${instance.id}`, true, configurationDemo ? distance * (host.clientWidth <= 760 ? 1.9 : 1.55) : distance, center, configurationDemo ? (host.clientWidth <= 760 ? { x: 0, y: 0 } : { x: .08, y: -.18 }) : { x: 0, y: -.57 });
     return;
   }
   const hostBounds = host.getBoundingClientRect();
@@ -3288,7 +3349,7 @@ function activateCanalModel() {
   addGateButton.disabled = !cachedModels.gate;
   addObstacleButton.disabled = false;
   if (componentMenu.classList.contains('is-open')) void prepareGatePreview();
-  if (solverDemo) {
+  if (solverDemo || solverShowcaseDemo) {
     initializeSolverDemonstration();
   } else if (obstacleDemo) {
     initializeObstacleDemonstration();
@@ -3589,7 +3650,7 @@ document.addEventListener('keydown', event => {
   setGateConfigOpen(false);
   setComponentMenuOpen(false);
 });
-let solverDemoReady = false, solverDemoPlaying = false, solverDemoElapsed = 0, solverDemoLastTime = null, solverDemoPhase = -1;
+let solverDemoReady = false, solverDemoPlaying = false, solverDemoElapsed = 0, solverDemoLastTime = null, solverDemoPhase = -1, solverDemoMeshStep = -1;
 let obstacleDemoReady = false, obstacleDemoPlaying = false, obstacleDemoElapsed = 0, obstacleDemoLastTime = null, obstacleDemoPhase = -1, obstacleDemoCycle = -1;
 let pickerDemoReady = false, pickerDemoPlaying = false, pickerDemoStartedAt = 0, pickerDemoPhase = -1;
 let elementsDemoPlaying = false, elementsDemoStartAt = 0, elementsDemoCycle = -1, elementsDemoCount = 0, elementsDemoBusy = false, elementsDemoGeneration = 0;
@@ -3597,7 +3658,7 @@ const solverDemoReducedMotion = window.matchMedia('(prefers-reduced-motion: redu
 if (embeddedDemo) {
   let themeTimer;
   window.addEventListener('message', event => {
-    const demoMessageType = solverDemo ? 'leich-solver-demonstration' : obstacleDemo ? 'leich-obstacle-demonstration' : elementsDemo ? 'leich-elements-demonstration' : 'leich-picker-demonstration';
+    const demoMessageType = solverDemo || solverShowcaseDemo ? 'leich-solver-demonstration' : obstacleDemo ? 'leich-obstacle-demonstration' : elementsDemo ? 'leich-elements-demonstration' : 'leich-picker-demonstration';
     if (event.source !== window.parent || event.data?.type !== demoMessageType) return;
     if (['light', 'dark'].includes(event.data.theme) && document.documentElement.dataset.theme !== event.data.theme) {
       document.documentElement.classList.add('theme-transitioning');
@@ -3605,7 +3666,7 @@ if (embeddedDemo) {
       clearTimeout(themeTimer);
       themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 400);
     }
-    if (solverDemo) {
+    if (solverDemo || solverShowcaseDemo) {
       solverDemoPlaying = Boolean(event.data.playing);
       if (!solverDemoPlaying) solverDemoLastTime = null;
     } else if (obstacleDemo) {
@@ -3722,6 +3783,12 @@ function initializeSolverDemonstration() {
   saved3DView = captureCameraView();
   solverDimension = '2D';
   selectedProblem = 'sv-1d';
+  if (solverShowcaseDemo) {
+    document.getElementById('solverTotalTime').value = '15';
+    document.getElementById('solverTimeStep').value = '0.005';
+    document.getElementById('meshVisible').checked = false;
+    updateMeshOverlay();
+  }
   document.body.classList.add('solver-mode-2d');
   frameModel(false, '2D');
   setSolverSettingsOpen(true);
@@ -3732,15 +3799,43 @@ function updateSolverDemonstration(now) {
   if (!solverDemoReady || !solverDemoPlaying || solverDemoReducedMotion.matches) return;
   if (solverDemoLastTime !== null) solverDemoElapsed += Math.min(now - solverDemoLastTime, 100);
   solverDemoLastTime = now;
-  const time = solverDemoElapsed % 15000;
-  const phase = time < 3000 ? 0 : time < 7000 ? 1 : time < 11000 ? 2 : 3;
+  const time = solverDemoElapsed % (solverShowcaseDemo ? 32000 : 15000);
+  const phase = solverShowcaseDemo ? (time < 4500 ? 0 : time < 9500 ? 1 : time < 14500 ? 2 : time < 20000 ? 3 : time < 26000 ? 4 : 5) : (time < 3000 ? 0 : time < 7000 ? 1 : time < 11000 ? 2 : 3);
+  if (solverShowcaseDemo && phase >= 4) {
+    const step = Math.floor((time - (phase === 4 ? 20000 : 26000)) / 500);
+    if (step !== solverDemoMeshStep) {
+      solverDemoMeshStep = step;
+      document.getElementById('meshStart').value = (1 + Math.min(step, 8) * .1).toFixed(1);
+      document.getElementById('meshEnd').value = (9 - Math.min(step, 8) * .1).toFixed(1);
+      document.getElementById('meshSize').value = (.3 - Math.min(step, 8) * .02).toFixed(2);
+      updateMeshOverlay();
+    }
+  }
   if (phase === solverDemoPhase) return;
+  const previousPhase = solverDemoPhase;
+  const previousPanelHeight = solverShowcaseDemo && (phase === 4 || previousPhase === 5) ? solverSettingsPanel.getBoundingClientRect().height : 0;
   solverDemoPhase = phase;
-  const dimension = phase === 0 || phase === 3 ? '2D' : '3D';
+  const dimension = phase === 0 || phase === 3 || phase === 5 ? '2D' : '3D';
   const form = phase < 2 ? 'strong' : 'weak';
   selectedEquationForm = form;
+  if (solverShowcaseDemo) {
+    document.body.classList.toggle('solver-showcase-mesh-phase', phase >= 4);
+    document.body.classList.toggle('solver-showcase-equations-return', phase === 0 && previousPhase === 5);
+    document.getElementById('meshVisible').checked = phase >= 4;
+    if (phase >= 4) solverDemoMeshStep = -1;
+    selectedSolverMethod = ['newton', 'picard', 'picard-aa', 'newton', 'newton', 'newton'][phase];
+    solverMethodOptions.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.solverMethod === selectedSolverMethod)));
+    solverStationaryToggle.checked = phase === 2;
+  }
   if (dimension !== solverDimension) setSolverDimension(dimension);
   else renderSolverProblem();
+  if (solverShowcaseDemo) updateMeshOverlay();
+  if (previousPanelHeight) {
+    const nextPanelHeight = solverSettingsPanel.getBoundingClientRect().height;
+    solverSettingsPanel.style.overflow = 'hidden';
+    const panelAnimation = solverSettingsPanel.animate([{ height: `${previousPanelHeight}px` }, { height: `${nextPanelHeight}px` }], { duration: 620, easing: 'ease-in-out' });
+    panelAnimation.addEventListener('finish', () => { solverSettingsPanel.style.overflow = ''; }, { once: true });
+  }
 }
 function initializeObstacleDemonstration() {
   frameModel(false, '3D');
@@ -3826,7 +3921,7 @@ function updateObstacleDemonstration(now) {
 }
 function animate(now) {
   requestAnimationFrame(animate);
-  if (solverDemo) {
+  if (solverDemo || solverShowcaseDemo) {
     updateSolverDemonstration(now);
     if (solverDemoReady && !solverDemoPlaying && !cameraTransition) return;
   }
