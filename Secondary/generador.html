@@ -209,6 +209,25 @@ html[data-theme="dark"] { --viewcube-top: var(--color-page-subtle); --viewcube-f
     z-index: 2;
 }
 .grid-toggle[aria-pressed="false"] { background: var(--color-page-subtle); opacity: .72; }
+.case-tools { position: absolute; z-index: 7; top: max(var(--corner-control-inset), env(safe-area-inset-top)); left: calc(max(var(--corner-control-inset), env(safe-area-inset-left)) + 60px); display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); box-shadow: 0 4px 18px #0003; }
+.case-tools button, .case-tools label { padding: 9px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--color-text-primary); font: 600 12px Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+.case-tools button:hover, .case-tools label:hover, .case-tools button:focus-visible, .case-tools label:focus-visible { background: var(--color-brand-soft); color: var(--color-brand-strong); outline: none; }
+.case-tools input[type="file"] { display: none; }
+.solver-hydraulic-section { display: grid; justify-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-page-subtle); }
+.solver-hydraulic-section .solver-section-heading { margin: 0; }
+.solver-hydraulic-fields { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 16px; }
+.solver-hydraulic-fields label { display: grid; justify-items: center; gap: 5px; color: var(--color-text-muted); font: 600 .74rem "DM Sans", sans-serif; }
+.solver-hydraulic-fields input { width: 130px; height: 34px; padding: 4px 8px; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text-primary); background: var(--color-surface); font: 500 .78rem "DM Sans", sans-serif; text-align: center; }
+.solver-hydraulic-note { margin: 0; color: var(--color-text-muted); font: 500 .74rem/1.45 "DM Sans", sans-serif; text-align: center; }
+.case-result-controls { position: absolute; z-index: 7; right: 18px; bottom: 84px; display: flex; align-items: center; gap: 12px; width: min(470px, calc(100vw - 36px)); padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-text-primary); background: var(--color-surface); box-shadow: 0 4px 18px #0003; }
+.case-result-controls[hidden] { display: none; }
+.case-result-controls input { flex: 1; min-width: 60px; accent-color: var(--color-brand-primary); }
+.case-result-controls button { border: 0; border-radius: 7px; padding: 7px 10px; color: var(--color-on-brand); background: var(--color-brand-primary); cursor: pointer; }
+.case-notice { position: absolute; z-index: 8; right: 18px; bottom: 140px; max-width: min(430px, 90vw); padding: 10px 14px; border-radius: 9px; color: var(--color-text-primary); background: var(--color-surface); box-shadow: 0 4px 18px #0003; }
+.case-notice[hidden] { display: none; }
+@media (max-width: 768px) { .case-tools { top: max(52px, env(safe-area-inset-top)); max-width: calc(100vw - 96px); } }
+@media (max-width: 640px) { .case-tools button, .case-tools label { padding: 8px; font-size: 11px; } }
+html[data-generator-demo] .case-tools, html[data-generator-demo] .case-result-controls, html[data-generator-demo] .case-notice { display: none !important; }
 .interior-view-toggle { position: absolute; left: max(var(--corner-control-inset), env(safe-area-inset-left)); bottom: max(var(--corner-control-inset), env(safe-area-inset-bottom)); z-index: 4; }
 .component-settings-toggle { position: absolute; left: max(var(--corner-control-inset), env(safe-area-inset-left)); top: 50%; z-index: 5; transform: translateY(-50%); }
 .component-settings-toggle:hover, .component-settings-toggle:focus-visible, .component-settings-toggle[aria-expanded="true"] { transform: translateY(calc(-50% - 2px)) scale(1.04); }
@@ -285,6 +304,12 @@ html[data-theme="dark"] { --viewcube-top: var(--color-page-subtle); --viewcube-f
 .mesh-extent-fields input:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
 .mesh-extent-note { margin: 0; color: var(--color-text-muted); font: 500 .73rem/1.4 "DM Sans", sans-serif; text-align: center; }
 .mesh-extent-note.is-error { color: #bd443d; }
+.solver-output-actions { display: flex; align-items: stretch; gap: 12px; width: 100%; padding: 12px 4px 2px; border-top: 1px solid var(--color-border); }
+.solver-output-action { flex: 1 1 0; min-width: 0; min-height: 62px; padding: 12px 18px; border: 1px solid var(--color-brand-primary); border-radius: 10px; color: var(--color-on-brand); background: var(--color-brand-primary); font: 700 .95rem "DM Sans", sans-serif; cursor: pointer; transition: background-color 180ms ease, color 180ms ease, transform 180ms ease; }
+.solver-output-action:hover, .solver-output-action:focus-visible { background: var(--color-brand-soft); color: var(--color-brand-strong); transform: translateY(-2px); outline: none; }
+.solver-output-action:disabled { border-color: var(--color-border); color: var(--color-text-muted); background: var(--color-page-subtle); opacity: .72; cursor: not-allowed; transform: none; }
+@media (max-width: 480px) { .solver-output-actions { gap: 8px; } .solver-output-action { min-height: 56px; padding: 9px 7px; font-size: .72rem; } }
+html[data-generator-demo] .solver-output-actions { display: none !important; }
 .solver-stationary-control { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-primary); font: 600 .76rem "DM Sans", sans-serif; cursor: pointer; }
 .solver-stationary-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .solver-stationary-switch { position: relative; width: 38px; height: 22px; flex: 0 0 auto; border: 1px solid var(--color-border); border-radius: 99px; background: var(--color-page-subtle); transition: background-color 180ms ease, border-color 180ms ease; }
@@ -351,6 +376,7 @@ html[data-theme="dark"] .component-settings-glyph .component-gear-shadow { fill:
 }
 body.model-picker-focus [data-model-picker-edge="top"] { translate: 0 -120dvh; opacity: 0; pointer-events: none; }
 body.model-picker-focus [data-model-picker-edge="bottom"] { translate: 0 120dvh; opacity: 0; pointer-events: none; }
+body.model-picker-focus .case-tools { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
     .generator-header, .interior-view-control, .gate-config-panel, .interior-view-toggle, .component-settings-toggle, .solver-settings-toggle, .solver-settings-panel, .component-dock, .view-cube-widget, .grid-toggle { transition-duration: 0ms; }
     .component-focus-button, .component-focus-button img { transition-duration: 0ms; }
@@ -937,6 +963,10 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
                 </div>
             </section>
         </details>
+        <div class="case-tools" aria-label="Archivos del caso">
+            <button type="button" id="saveCaseButton">Guardar caso</button>
+            <label for="openCaseInput">Abrir caso</label><input id="openCaseInput" type="file" accept=".json,.caso,application/json">
+        </div>
         <div class="interior-view-control" id="interiorViewControl" aria-hidden="true">
             <label class="interior-view-heading" for="interiorViewSlider">
                 <span>Visibilidad de paredes próximas:</span>
@@ -1030,11 +1060,11 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
                 <div class="solver-temporal-parameters" role="group" aria-label="Par&aacute;metros temporales">
                     <label class="solver-time-field" for="solverTotalTime">
                         <span>T</span>
-                        <input id="solverTotalTime" type="number" min="0" step="any" inputmode="decimal" aria-label="Tiempo total T">
+                        <input id="solverTotalTime" type="number" min="0" step="any" value="15" inputmode="decimal" aria-label="Tiempo total T">
                     </label>
                     <label class="solver-time-field" for="solverTimeStep">
                         <span>dT</span>
-                        <input id="solverTimeStep" type="number" min="0" step="any" inputmode="decimal" aria-label="Paso temporal dT">
+                        <input id="solverTimeStep" type="number" min="0" step="any" value="0.005" inputmode="decimal" aria-label="Paso temporal dT">
                     </label>
                     <div class="solver-scheme-field"><span>Esquema temporal</span>
                         <div class="solver-scheme-switch" role="group" aria-label="Esquema temporal">
@@ -1043,6 +1073,15 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
                         </div>
                     </div>
                 </div>
+            </section>
+            <section class="solver-hydraulic-section" aria-labelledby="solverHydraulicHeading">
+                <h4 class="solver-section-heading" id="solverHydraulicHeading">Condiciones hidráulicas</h4>
+                <div class="solver-hydraulic-fields">
+                    <label>Caudal de entrada Q (m&sup3;/s)<input id="caseDischarge" type="number" min="0.000001" step="any" value="0.01356" inputmode="decimal"></label>
+                    <label>Pendiente del fondo (m/m)<input id="caseSlope" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+                    <label>C<sub>d</sub> provisional de guillotinas<input id="caseGateCd" type="number" min="0.01" max="1" step="0.01" value="0.6" inputmode="decimal"></label>
+                </div>
+                <p class="solver-hydraulic-note">El caudal por la guillotina usa las alturas calculadas en cada paso. C<sub>d</sub> permanece provisional hasta calibrarlo. Fondo y paredes: Manning fijo, n = 0,013 s/m<sup>1/3</sup> en ambos. Salida libre con profundidad cr&iacute;tica como hip&oacute;tesis de cierre.</p>
             </section>
             <h4 class="solver-section-heading" id="meshExtentHeading">Extensi&oacute;n de malla</h4>
             <section class="mesh-extent-panel" aria-labelledby="meshExtentHeading">
@@ -1054,6 +1093,10 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
                 </div>
                 <p class="mesh-extent-note" id="meshExtentNote" role="status"></p>
             </section>
+            <div class="solver-output-actions" role="group" aria-label="Preparar modelo de simulaci&oacute;n">
+                <button class="solver-output-action" type="button" disabled title="Modelo en tiempo real, pr&oacute;ximamente" aria-label="Modelo en tiempo real, pr&oacute;ximamente">Pr&oacute;ximamente</button>
+                <button class="solver-output-action" id="solverConstantFlowButton" type="button">Modelo con caudal constante</button>
+            </div>
         </section>
         <div class="component-dock" id="componentDock" role="group" aria-label="Componentes del canal" hidden>
             <div class="component-menu" id="componentMenu" role="group" aria-label="Agregar componente" aria-hidden="true">
@@ -1076,6 +1119,8 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
             </button>
         </div>
         <div class="elements-showcase-orbit" id="elementsShowcaseOrbit" aria-hidden="true"></div>
+        <div class="case-result-controls" id="caseResultControls" hidden><button type="button" id="casePlayButton" aria-label="Reproducir resultados">▶</button><input id="caseTimeSlider" type="range" min="0" max="0" value="0" aria-label="Instante de la simulación"><output id="caseTimeLabel">t = 0 s</output><button type="button" id="caseViewButton" hidden>Vista 2D</button></div>
+        <div class="case-notice" id="caseNotice" role="status" hidden></div>
         <div id="modelView"></div>
         <div id="loaderStatus" class="hidden" role="status"></div>
         <div class="view-cube-widget" id="viewCubeWidget" role="group" aria-label="Orientación de la vista. Arrastra el cubo para orbitar o elige una cara.">
@@ -1094,10 +1139,12 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
 </script>
 <script src="./modelo-canal-estatico.js"></script>
 <script src="./modelo-compuerta-estatico.js"></script>
+<script src="./caso-export.js"></script>
 <script type="module" onerror="document.getElementById('loaderStatus').textContent='No se pudo descargar el visor 3D. Revisa la conexión y recarga la página.'">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const host = document.getElementById('modelView');
@@ -1173,6 +1220,13 @@ let selectedProblem = 'sv-2d';
 let selectedSolverMethod = 'newton';
 let selectedEquationForm = 'strong';
 let selectedTemporalScheme = 'euler';
+let caseResults = null;
+let caseWaterSurface = null;
+let caseResultPlaying = false;
+let caseResultIndex = 0;
+let caseResultLastAdvance = 0;
+let caseResultGeometrySignature = '';
+let caseResultFlatView = false;
 let saved3DView = null;
 let solverViewTransitioning = false;
 let solverCarouselAnimating = false;
@@ -1451,7 +1505,7 @@ function setSolverSettingsOpen(isOpen) {
 function updateSolverDimensionOptions() {
   solverDimensionOptions.forEach(option => {
     option.setAttribute('aria-pressed', String(option.dataset.dimension === solverDimension));
-    option.disabled = solverViewTransitioning || solverCarouselAnimating;
+    option.disabled = solverViewTransitioning || solverCarouselAnimating || (caseResults?.dimension === 'sv-1d' && option.dataset.dimension === '3D');
   });
   renderSolverProblem();
 }
@@ -1697,7 +1751,7 @@ function captureCameraView() {
   return { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov, near: camera.near, far: camera.far, up: camera.up.clone(), frameOffset: cameraFrameOffset ? { ...cameraFrameOffset } : null, badge: viewBadge.textContent, minDistance: controls.minDistance, maxDistance: controls.maxDistance, enableRotate: controls.enableRotate };
 }
 function setSolverDimension(dimension) {
-  if (!['2D', '3D'].includes(dimension) || dimension === solverDimension || solverViewTransitioning || solverCarouselAnimating) return;
+  if (!['2D', '3D'].includes(dimension) || dimension === solverDimension || solverViewTransitioning || solverCarouselAnimating || (caseResults?.dimension === 'sv-1d' && dimension === '3D')) return;
   const pairedProblem = pairedProblems[selectedProblem];
   const nextProblems = solverProblemsByDimension[dimension];
   selectedProblem = pairedProblem || (nextProblems.some(problem => problem.value === selectedProblem) ? selectedProblem : null);
@@ -3919,8 +3973,218 @@ function updateObstacleDemonstration(now) {
   const step = obstacleDemoSteps[phase];
   if (step.update) step.update(THREE.MathUtils.clamp((time - step.start) / (step.end - step.start), 0, 1));
 }
+const caseNotice = document.getElementById('caseNotice');
+const caseResultControls = document.getElementById('caseResultControls');
+const caseTimeSlider = document.getElementById('caseTimeSlider');
+const caseTimeLabel = document.getElementById('caseTimeLabel');
+const casePlayButton = document.getElementById('casePlayButton');
+const caseViewButton = document.getElementById('caseViewButton');
+const fixedChannelManning = Object.freeze({ bed: .013, walls: .013 });
+const caseNumber = id => Number(document.getElementById(id).value);
+function showCaseNotice(message) {
+  caseNotice.textContent = message;
+  caseNotice.hidden = false;
+  clearTimeout(showCaseNotice.timer);
+  showCaseNotice.timer = setTimeout(() => { caseNotice.hidden = true; }, 6500);
+}
+function caseGeometrySignature() {
+  return JSON.stringify({ modelKey, solverDimension, selectedProblem, solver: [selectedSolverMethod, selectedTemporalScheme, solverStationaryToggle.checked, caseNumber('solverTotalTime'), caseNumber('solverTimeStep')], hydraulic: ['caseDischarge', 'caseSlope', 'caseGateCd'].map(caseNumber), mesh: [caseNumber('meshStart'), caseNumber('meshEnd'), caseNumber('meshSize')], gates: gateInstances.map(({ x, clearance, manning }) => [x, clearance, manning]), obstacles: obstacleInstances.map(({ x, height, manning, centerBase, rectangleBases, triangleBases, shapes }) => [x, height, manning, centerBase, rectangleBases, triangleBases, shapes]) });
+}
+function currentCase() {
+  if (modelKey !== 'canal' || !modelRoot) throw new Error('Selecciona primero el Canal Hidráulico.');
+  if (selectedProblem?.startsWith('coming-soon')) throw new Error('Selecciona una ecuación disponible.');
+  const bounds = new THREE.Box3().setFromObject(cachedModels.canal);
+  const bed = getNamedBounds(cachedModels.canal, 'Cuerpo2') || bounds;
+  const configuration = {
+    format: 'leich.caso', version: 1, name: 'caso', model: 'canal',
+    channel: { xMin: bounds.min.x, xMax: bounds.max.x, width: bed.max.z - bed.min.z, floorY: bed.max.y, zMin: bed.min.z },
+    mesh: { start: caseNumber('meshStart'), end: caseNumber('meshEnd'), size: caseNumber('meshSize') },
+    hydraulics: { inflow: caseNumber('caseDischarge'), slope: caseNumber('caseSlope'), manning: fixedChannelManning.bed, manningWalls: fixedChannelManning.walls, outlet: 'free-critical', gateCd: caseNumber('caseGateCd') },
+    solver: { view: solverDimension, equation: selectedProblem, method: selectedSolverMethod, stationary: solverStationaryToggle.checked, scheme: selectedTemporalScheme, duration: caseNumber('solverTotalTime'), dt: caseNumber('solverTimeStep') },
+    gates: gateInstances.map(({ id, x, clearance, manning }) => ({ id, x, clearance, manning })),
+    obstacles: obstacleInstances.map(({ id, x, height, manning, centerBase, rectangleBases, triangleBases, shapes }) => ({ id, x, height, manning, centerBase, rectangleBases: { ...rectangleBases }, triangleBases: { ...triangleBases }, shapes: { ...shapes } }))
+  };
+  validateCase(configuration);
+  if (caseResults && caseResultGeometrySignature === caseGeometrySignature()) configuration.results = caseResults;
+  return configuration;
+}
+function validateCase(value) {
+  if (!value || value.format !== 'leich.caso' || value.version !== 1 || value.model !== 'canal') throw new Error('Formato de caso no compatible.');
+  const finite = (n, min, max, label) => { if (!Number.isFinite(n) || n < min || n > max) throw new Error(`Valor inválido: ${label}.`); };
+  const c = value.channel, m = value.mesh, h = value.hydraulics, s = value.solver;
+  if (!c || !m || !h || !s || !Array.isArray(value.gates) || !Array.isArray(value.obstacles)) throw new Error('Faltan datos de geometría, malla o solver.');
+  finite(c.xMin, -100, 100, 'inicio del canal'); finite(c.xMax, c.xMin + .01, 100, 'fin del canal'); finite(c.width, .001, 100, 'ancho'); finite(c.floorY, -100, 100, 'fondo del canal'); finite(c.zMin, -100, 100, 'límite transversal');
+  finite(m.start, c.xMin, c.xMax, 'inicio de malla'); finite(m.end, m.start + .001, c.xMax, 'fin de malla'); finite(m.size, .001, 10, 'tamaño de malla');
+  finite(h.inflow, .000001, 1000, 'caudal'); finite(h.slope, 0, 1, 'pendiente'); finite(h.manning, .000001, 1, 'Manning del fondo'); if (h.manningWalls !== undefined) finite(h.manningWalls, .000001, 1, 'Manning de paredes'); finite(h.gateCd, .01, 1, 'coeficiente de descarga');
+  if (h.outlet !== 'free-critical' || !['sv-1d', 'sv-2d'].includes(s.equation) || !['newton', 'picard', 'picard-aa'].includes(s.method) || !['euler', 'bdf2'].includes(s.scheme) || (s.equation === 'sv-1d' && s.view !== '2D') || (s.equation === 'sv-2d' && s.view !== '3D')) throw new Error('Opciones de simulación no compatibles.');
+  finite(s.duration, 0, 1e8, 'tiempo total'); finite(s.dt, .000001, 1e6, 'paso temporal');
+  if (value.gates.length > 50 || value.obstacles.length > 50) throw new Error('Demasiados elementos en el caso.');
+  value.gates.forEach(g => { finite(g.x, c.xMin, c.xMax, 'posición de guillotina'); finite(g.clearance, .001, 1, 'apertura'); finite(g.manning, .000001, 1, 'Manning de guillotina'); });
+  value.obstacles.forEach(o => { finite(o.x, c.xMin, c.xMax, 'posición del obstáculo'); finite(o.height, .001, 1, 'altura del obstáculo'); finite(o.manning, .000001, 1, 'Manning del obstáculo'); finite(o.centerBase, 0, 1, 'base central'); if (!o.shapes || !o.rectangleBases || !o.triangleBases) throw new Error('Obstáculo incompleto.'); for (const side of ['left', 'right']) { if (!obstacleShapeOrder.includes(o.shapes[side])) throw new Error('Forma de obstáculo inválida.'); finite(o.rectangleBases[side], .001, 1, 'base rectangular'); finite(o.triangleBases[side], .001, 1, 'base triangular'); } });
+  if (value.results) validateCaseResults(value.results, s.equation);
+}
+function validateCaseResults(value, expectedDimension = null) {
+  if (!value || value.format !== 'leich.results.v1' || !['sv-1d', 'sv-2d'].includes(value.dimension) || (expectedDimension && value.dimension !== expectedDimension)) throw new Error('Los resultados no corresponden a la dimensión del caso.');
+  if (!Array.isArray(value.x) || value.x.length < 2 || !Array.isArray(value.times) || !value.times.length || !Array.isArray(value.depth) || value.depth.length !== value.times.length) throw new Error('Resultados incompletos.');
+  if (value.times.length * value.x.length * Math.max(value.z?.length || 1, 1) > 2000000) throw new Error('Resultados demasiado grandes para el visor.');
+  const ascending = values => values.every((n, i) => Number.isFinite(n) && (i === 0 || n > values[i - 1]));
+  if (!ascending(value.x) || !ascending(value.times) || (value.dimension === 'sv-2d' && (!Array.isArray(value.z) || value.z.length < 2 || !ascending(value.z)))) throw new Error('Coordenadas o tiempos inválidos.');
+  const nodes = value.x.length * (value.dimension === 'sv-2d' ? value.z.length : 1);
+  if (!value.depth.every(frame => Array.isArray(frame) && frame.length === nodes && frame.every(n => Number.isFinite(n) && n >= 0))) throw new Error('Alturas inválidas en los resultados.');
+  if (value.bed && (!Array.isArray(value.bed) || value.bed.length !== nodes || !value.bed.every(Number.isFinite))) throw new Error('Cotas de fondo inválidas en los resultados.');
+  if (value.gateFaces && (!Array.isArray(value.gateFaces) || value.gateFaces.some(face => !Number.isFinite(face.x) || !Array.isArray(face.west) || !Array.isArray(face.east) || face.west.length !== value.times.length || face.east.length !== value.times.length || !face.west.concat(face.east).every(n => Number.isFinite(n) && n >= 0)))) throw new Error('Datos de compuerta inválidos en los resultados.');
+  return value;
+}
+function clearCaseResults() {
+  const restore3D = caseResultFlatView && modelRoot && solverDimension === '3D';
+  caseResultPlaying = false; caseResults = null; caseResultGeometrySignature = '';
+  caseResultFlatView = false; caseViewButton.hidden = true;
+  caseResultControls.hidden = true; casePlayButton.textContent = '▶';
+  document.getElementById('saveCaseButton').textContent = 'Guardar caso';
+  if (caseWaterSurface) { scene.remove(caseWaterSurface); caseWaterSurface.geometry.dispose(); caseWaterSurface.material.dispose(); caseWaterSurface = null; }
+  updateSolverDimensionOptions();
+  if (restore3D) { controls.enableRotate = true; frameModel(true, '3D'); }
+}
+function showCaseResultFrame(index) {
+  if (!caseResults || !modelRoot) return;
+  const frame = caseResults.depth[index], env = getObstacleEnvironment();
+  if (!env) return;
+  const xs = caseResults.x, zs = caseResults.dimension === 'sv-2d' ? caseResults.z : [env.zMin, env.zMin + env.span];
+  const widthCount = caseResults.dimension === 'sv-2d' ? zs.length : 1;
+  const depthAt = (i, j) => frame[i * widthCount + (caseResults.dimension === 'sv-2d' ? j : 0)];
+  const bedAt = (i, j) => caseResults.bed?.[i * widthCount + (caseResults.dimension === 'sv-2d' ? j : 0)] ?? 0;
+  const columns = [], contacts = [];
+  for (let i = 0; i < xs.length; i++) {
+    const gate = caseResults.case?.gates?.find(item => Math.abs(item.x - xs[i]) < 1e-6);
+    if (!gate || i === 0 || i === xs.length - 1) {
+      columns.push({ x: xs[i], heights: zs.map((_, j) => depthAt(i, j)), beds: zs.map((_, j) => bedAt(i, j)) });
+      continue;
+    }
+    const instance = gateInstances.find(item => Math.abs(item.x - gate.x) < 1e-6);
+    instance?.group?.updateMatrixWorld(true);
+    const leaf = instance?.group ? getNamedBounds(instance.group, 'Cuerpo1') : null;
+    let westX = Math.max(xs[i - 1] + .001, (leaf?.min.x ?? gate.x - .003) - .001);
+    let eastX = Math.min(xs[i + 1] - .001, (leaf?.max.x ?? gate.x + .003) + .002);
+    if (westX >= eastX) { westX = gate.x - .002; eastX = gate.x + .002; }
+    const face = caseResults.gateFaces?.find(item => Math.abs(item.x - gate.x) < 1e-6);
+    const westDepth = face?.west[index] ?? zs.reduce((sum, _, j) => sum + depthAt(i - 1, j), 0) / zs.length;
+    const eastDepth = face?.east[index] ?? zs.reduce((sum, _, j) => sum + depthAt(i + 1, j), 0) / zs.length;
+    const submergence = eastDepth / Math.max(westDepth, 1e-6);
+    const submergedWeight = THREE.MathUtils.smoothstep(submergence, .67, .80);
+    const jetDepth = THREE.MathUtils.lerp(Math.min(gate.clearance, eastDepth), eastDepth, submergedWeight);
+    columns.push({ x: westX, heights: zs.map(() => westDepth), beds: zs.map((_, j) => bedAt(i, j)) });
+    columns.push({ x: eastX, heights: zs.map(() => jetDepth), beds: zs.map((_, j) => bedAt(i, j)), breakBefore: true });
+    if (Math.abs(jetDepth - eastDepth) > 1e-4) columns.push({ x: eastX + Math.min(.035, (xs[i + 1] - eastX) * .55), heights: zs.map(() => eastDepth), beds: zs.map((_, j) => bedAt(i, j)) });
+    if (westDepth > gate.clearance) contacts.push({ x: westX, depth: westDepth, opening: gate.clearance, beds: zs.map((_, j) => bedAt(i, j)) });
+  }
+  const vertices = [], indices = [];
+  for (let i = 0; i < columns.length; i++) for (let j = 0; j < zs.length; j++) {
+    const column = columns[i];
+    vertices.push(column.x, env.floorY + column.beds[j] + column.heights[j] + .002, zs[j]);
+    if (i && j && !column.breakBefore) { const a = (i - 1) * zs.length + j - 1, b = i * zs.length + j - 1; indices.push(a, b, a + 1, b, b + 1, a + 1); }
+  }
+  for (const contact of contacts) for (let j = 0; j < zs.length; j++) {
+    const start = vertices.length / 3;
+    vertices.push(contact.x, env.floorY + contact.beds[j] + contact.opening + .002, zs[j]);
+    vertices.push(contact.x, env.floorY + contact.beds[j] + contact.depth + .002, zs[j]);
+    if (j) { const a = start - 2, b = start; indices.push(a, b, a + 1, b, b + 1, a + 1); }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); geometry.setIndex(indices); geometry.computeVertexNormals();
+  if (!caseWaterSurface) { caseWaterSurface = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x1487c6, transparent: true, opacity: .74, roughness: .22, metalness: .02, side: THREE.DoubleSide, depthWrite: false })); caseWaterSurface.name = 'Superficie_de_agua_simulada'; scene.add(caseWaterSurface); }
+  else { caseWaterSurface.geometry.dispose(); caseWaterSurface.geometry = geometry; }
+  caseResultIndex = index; caseTimeSlider.value = String(index); caseTimeLabel.textContent = `t = ${Number(caseResults.times[index]).toFixed(2)} s`;
+}
+function installCaseResults(value) {
+  validateCaseResults(value, selectedProblem);
+  const configuration = currentCase();
+  const keys = ['channel', 'mesh', 'hydraulics', 'solver', 'gates', 'obstacles'];
+  if (!value.case || keys.some(key => JSON.stringify(value.case[key]) !== JSON.stringify(configuration[key]))) throw new Error('Los resultados corresponden a otra configuración del caso.');
+  clearCaseResults();
+  caseResults = value;
+  caseTimeSlider.max = String(value.times.length - 1); caseResultControls.hidden = false;
+  if (value.dimension === 'sv-1d' && solverDimension !== '2D') setSolverDimension('2D');
+  caseViewButton.hidden = value.dimension !== 'sv-2d'; caseViewButton.textContent = 'Vista 2D';
+  caseResultGeometrySignature = caseGeometrySignature();
+  updateSolverDimensionOptions(); showCaseResultFrame(0);
+}
+function downloadCaseBlob(name, data, type) {
+  const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([data], { type })); link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+async function configuredModelGlb() {
+  const exporter = new GLTFExporter(), copy = modelRoot.clone(true), remove = [];
+  copy.traverse(object => {
+    if (object.isLineSegments || object.name.endsWith('_parte_inferior_opaca')) remove.push(object);
+    object.userData = {};
+    if (object.material) {
+      const clean = material => { const clone = material.clone(); clone.userData = {}; clone.onBeforeCompile = () => {}; return clone; };
+      object.material = Array.isArray(object.material) ? object.material.map(clean) : clean(object.material);
+    }
+  });
+  remove.forEach(object => object.parent?.remove(object));
+  return exporter.parseAsync(copy, { binary: true, onlyVisible: true });
+}
+async function openCase(value) {
+  validateCase(value);
+  if (value.channel.xMax - value.channel.xMin < 9.9 || value.channel.xMax - value.channel.xMin > 10.1 || Math.abs(value.channel.width - .36) > .02) throw new Error('El archivo corresponde a otra geometría de canal.');
+  clearCaseResults(); gateInstances.length = 0; obstacleInstances.length = 0;
+  nextGateId = 1; nextObstacleId = 1;
+  if (value.gates.length) await loadCanalModel().then(loadGateModel);
+  else await loadCanalModel();
+  cameraTransition = null; solverViewTransitioning = false; solverCarouselAnimating = false;
+  solverDimension = value.solver.view; selectedProblem = value.solver.equation;
+  document.body.classList.toggle('solver-mode-2d', solverDimension === '2D');
+  selectModel('canal');
+  for (const saved of value.gates) { const instance = { ...saved, id: nextGateId++, group: null }; gateInstances.push(instance); createGateInstanceGroup(instance); }
+  for (const saved of value.obstacles) { const instance = { ...saved, id: nextObstacleId++, draftShapes: { ...saved.shapes }, group: null }; obstacleInstances.push(instance); createObstacleInstanceGroup(instance); }
+  renderGateInstanceControls();
+  document.getElementById('meshStart').value = value.mesh.start; document.getElementById('meshEnd').value = value.mesh.end; document.getElementById('meshSize').value = value.mesh.size;
+  document.getElementById('caseDischarge').value = value.hydraulics.inflow; document.getElementById('caseSlope').value = value.hydraulics.slope; document.getElementById('caseGateCd').value = value.hydraulics.gateCd;
+  selectedSolverMethod = value.solver.method; solverMethodOptions.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.solverMethod === selectedSolverMethod)));
+  selectedTemporalScheme = value.solver.scheme; solverTemporalSchemeOptions.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.temporalScheme === selectedTemporalScheme)));
+  document.getElementById('solverTotalTime').value = value.solver.duration; document.getElementById('solverTimeStep').value = value.solver.dt;
+  solverStationaryToggle.checked = Boolean(value.solver.stationary);
+  updateSolverDimensionOptions();
+  updateMeshOverlay();
+  if (value.results) installCaseResults(value.results);
+  showCaseNotice('Caso cargado. La disposición y configuración se restauraron.');
+}
+document.getElementById('saveCaseButton').addEventListener('click', () => { try { downloadCaseBlob('caso.json', JSON.stringify(currentCase(), null, 2), 'application/json'); showCaseNotice('Caso guardado.'); } catch (error) { showCaseNotice(error.message); } });
+document.getElementById('openCaseInput').addEventListener('change', async event => { const file = event.target.files?.[0]; if (!file) return; try { const data = JSON.parse(await file.text()); if (data.format === 'leich.results.v1') { if (modelKey !== 'canal') throw new Error('Abre primero el caso correspondiente.'); installCaseResults(data); showCaseNotice('Resultados cargados. Guarda el caso para incluirlos en caso.json.'); } else await openCase(data); } catch (error) { showCaseNotice(`No se pudo abrir el archivo: ${error.message}`); } finally { event.target.value = ''; } });
+document.getElementById('solverConstantFlowButton').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  try {
+    const configuration = currentCase();
+    if (configuration.solver.stationary || configuration.solver.method !== 'newton') throw new Error('Por ahora la simulación ejecutable requiere Newton y modo transitorio.');
+    const source = window.LEICH_CASE_EXPORT?.simulationSource;
+    if (!source) throw new Error('No se cargó el código de simulación.');
+    button.disabled = true; button.textContent = 'Preparando archivos…';
+    const mesh = window.LEICH_CASE_EXPORT.makeMsh(configuration), model = await configuredModelGlb();
+    const bundle = window.LEICH_CASE_EXPORT.makeZip([['caso.json', JSON.stringify(configuration, null, 2)], ['dominio.msh', mesh], ['simulacion.py', source], ['modelo.glb', model]]);
+    downloadCaseBlob('modelo_caudal_constante.zip', bundle, 'application/zip');
+    showCaseNotice('Paquete listo. Descomprímelo y ejecuta simulacion.py con Firedrake.');
+  } catch (error) { showCaseNotice(`No se pudo preparar el modelo: ${error.message}`); }
+  finally { button.disabled = false; button.textContent = 'Modelo con caudal constante'; }
+});
+caseTimeSlider.addEventListener('input', () => { caseResultPlaying = false; casePlayButton.textContent = '▶'; showCaseResultFrame(Number(caseTimeSlider.value)); });
+casePlayButton.addEventListener('click', () => { caseResultPlaying = !caseResultPlaying; casePlayButton.textContent = caseResultPlaying ? 'Ⅱ' : '▶'; caseResultLastAdvance = performance.now(); });
+caseViewButton.addEventListener('click', () => {
+  if (!caseResults || caseResults.dimension !== 'sv-2d' || !modelRoot) return;
+  caseResultFlatView = !caseResultFlatView;
+  caseViewButton.textContent = caseResultFlatView ? 'Vista 3D' : 'Vista 2D';
+  if (caseResultFlatView) {
+    const bounds = new THREE.Box3().setFromObject(modelRoot), center = bounds.getCenter(new THREE.Vector3());
+    const fov = 5, extent = Math.max(bounds.max.z - bounds.min.z, (bounds.max.x - bounds.min.x) / Math.max(camera.aspect, .1)) * 1.18;
+    const distance = extent / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)));
+    camera.far = Math.max(camera.far, distance * 2);
+    setCamera([0, 1, 0], '2D - Planta', true, distance, center, null, fov);
+    if (cameraTransition) cameraTransition.onComplete = () => { controls.enableRotate = false; };
+  } else { controls.enableRotate = true; if (grid) { grid.rotation.set(0, 0, 0); grid.position.set(0, floorY - gridSize * .002, 0); } frameModel(true, '3D'); }
+});
 function animate(now) {
   requestAnimationFrame(animate);
+  if (caseResults && caseResultGeometrySignature !== caseGeometrySignature()) { clearCaseResults(); showCaseNotice('La geometría cambió: carga resultados correspondientes al caso actualizado.'); }
+  if (caseResultPlaying && caseResults && now - caseResultLastAdvance > 100) { caseResultLastAdvance = now; const next = caseResultIndex + 1; if (next >= caseResults.times.length) { caseResultPlaying = false; casePlayButton.textContent = '▶'; } else showCaseResultFrame(next); }
   if (solverDemo || solverShowcaseDemo) {
     updateSolverDemonstration(now);
     if (solverDemoReady && !solverDemoPlaying && !cameraTransition) return;

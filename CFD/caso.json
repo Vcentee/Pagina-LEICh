@@ -1,0 +1,50 @@
+{
+  "format": "leich.caso",
+  "version": 1,
+  "name": "caso",
+  "model": "canal",
+  "channel": {
+    "xMin": 0,
+    "xMax": 10,
+    "width": 0.36,
+    "floorY": 0.414,
+    "zMin": -0.36
+  },
+  "mesh": {
+    "start": 0,
+    "end": 10,
+    "size": 0.1
+  },
+  "hydraulics": {
+    "inflow": 0.01356,
+    "slope": 0,
+    "manning": 0.013,
+    "manningWalls": 0.013,
+    "outlet": "free-critical",
+    "gateCd": 0.6
+  },
+  "solver": {
+    "view": "3D",
+    "equation": "sv-2d",
+    "method": "newton",
+    "stationary": false,
+    "scheme": "euler",
+    "duration": 2,
+    "dt": 0.02
+  },
+  "gates": [
+    { "id": 1, "x": 6, "clearance": 0.1, "manning": 0.013 }
+  ],
+  "obstacles": [
+    {
+      "id": 1,
+      "x": 3,
+      "height": 0.08,
+      "manning": 0.013,
+      "centerBase": 0.22,
+      "rectangleBases": { "left": 0.18, "right": 0.18 },
+      "triangleBases": { "left": 0.18, "center": 0.18, "right": 0.18 },
+      "shapes": { "left": "triangle", "center": "rectangle", "right": "sector" }
+    }
+  ]
+}
