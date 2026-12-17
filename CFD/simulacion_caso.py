@@ -103,9 +103,9 @@ bed, bed_manning = obstacle_bed()
 bed_field = Function(FunctionSpace(mesh, "CG", 1), name="cota_fondo")
 bed_field.interpolate(bed)
 wall_manning = Constant(float(case["hydraulics"].get("manningWalls", case["hydraulics"]["manning"])))
-initial_surface = h_critical * 1.5 + max((float(obstacle["height"]) for obstacle in case["obstacles"]), default=0)
-initial_depth = max_value(initial_surface - bed, eps)
-U.interpolate(as_vector((initial_depth, Constant(q_in), Constant(0))) if two_d else as_vector((initial_depth, Constant(q_in))))
+# El canal comienza casi seco. El caudal entra por la frontera aguas arriba;
+# no se presupone una lámina uniforme ni una corriente inicial en el dominio.
+U.interpolate(as_vector((eps, Constant(0), Constant(0))) if two_d else as_vector((eps, Constant(0))))
 
 
 def normal_flux(state, n):
@@ -173,9 +173,19 @@ def spatial_residual(state):
         correction_plus = g / 2 * (max_value(state('+')[0], eps) ** 2 - jet_depth ** 2) * normal('+')[0] * test('+')[1]
         correction_minus = g / 2 * (max_value(state('-')[0], eps) ** 2 - jet_depth ** 2) * normal('-')[0] * test('-')[1]
         gate_wall_force += conditional(on_gate, immersed * (correction_plus + correction_minus), 0)
-    inlet = as_vector((state[0], Constant(q_in), Constant(0))) if two_d else as_vector((state[0], Constant(q_in)))
+    inlet_depth_for_flux = max_value(state[0], Constant(h_critical))
+    inlet = as_vector((inlet_depth_for_flux, Constant(q_in), Constant(0))) if two_d else as_vector((inlet_depth_for_flux, Constant(q_in)))
     outlet = as_vector((Constant(h_critical), state[1], state[2])) if two_d else as_vector((Constant(h_critical), state[1]))
-    boundary = inner(rusanov(state, inlet, normal), test) * ds(2) + inner(rusanov(state, outlet, normal), test) * ds(3)
+    # La masa de entrada es exactamente Q/B. Al principio, la salida seca es
+    # transmisiva para que el estado crítico exterior no inyecte agua.
+    inlet_flux = rusanov(state, inlet, normal)
+    inlet_flux = as_vector((Constant(q_in) * normal[0], inlet_flux[1], inlet_flux[2])) if two_d else as_vector((Constant(q_in) * normal[0], inlet_flux[1]))
+    # La transición al control crítico es continua (valor y pendiente), de
+    # modo que Newton no encuentre un salto cuando llega el frente de agua.
+    outlet_fraction = max_value(state[0], 0) / (h_critical * 0.25)
+    outlet_weight = conditional(outlet_fraction <= 0, 0, conditional(outlet_fraction >= 1, 1, outlet_fraction ** 2 * (3 - 2 * outlet_fraction)))
+    outlet_flux = (1 - outlet_weight) * normal_flux(state, normal) + outlet_weight * rusanov(state, outlet, normal)
+    boundary = inner(inlet_flux, test) * ds(2) + inner(outlet_flux, test) * ds(3)
     if two_d:
         wall = as_vector((state[0], state[1], -state[2]))
         boundary += inner(rusanov(state, wall, normal), test) * (ds(4) + ds(5))
@@ -203,6 +213,9 @@ zs = sorted(set(round(float(v), 10) for v in coordinates[:, 2])) if two_d else N
 samples = [(xv, bottom, zv) for xv in xs for zv in (zs if two_d else [float(case["channel"]["zMin"]) + width / 2])]
 sample_count = len(samples)
 point_evaluator = PointEvaluator(mesh, samples, tolerance=1e-8)
+# Evaluar dentro de las celdas conserva el salto DG0 junto a la compuerta.
+depth_samples = [(min(xv + mesh_size * 1e-4, xs[-1] - mesh_size * 1e-4), yv, zv) for xv, yv, zv in samples]
+depth_evaluator = PointEvaluator(mesh, depth_samples, tolerance=1e-8)
 bed_samples = [float(value) for value in point_evaluator.evaluate(bed_field)]
 cell_centers_x = project(x, FunctionSpace(mesh, "DG", 0)).dat.data_ro.copy()
 gate_columns = []
@@ -218,8 +231,8 @@ if sample_count * math.ceil(float(case["solver"]["duration"]) / float(case["solv
 
 
 def save_frame(time):
-    h_field = project(U[0], FunctionSpace(mesh, "CG", 1))
-    depths.append([max(0, float(value)) for value in point_evaluator.evaluate(h_field)])
+    h_field = project(U[0], FunctionSpace(mesh, "DG", 0))
+    depths.append([max(0, float(value)) for value in depth_evaluator.evaluate(h_field)])
     for face, (_, west_cells, east_cells) in zip(gate_faces, gate_columns):
         face["west"].append(float(np.mean(U.dat.data_ro[west_cells, 0])))
         face["east"].append(float(np.mean(U.dat.data_ro[east_cells, 0])))
@@ -243,7 +256,7 @@ log(f"Saint-Venant {dimension} | Q={float(case['hydraulics']['inflow']):.6g} m³
 log(f"Malla: {mesh.cell_set.size} celdas | Δt solicitado={output_interval:.6g} s | T={duration:.6g} s | {num_steps} pasos | método {case['solver']['method']} / {case['solver']['scheme']}")
 for gate in case["gates"]:
     log(f"Compuerta: x={float(gate['x']):.4f} m | abertura={float(gate['clearance']):.4f} m | Cd={float(case['hydraulics']['gateCd']):.3f}")
-log("Condición inicial: h uniforme de referencia; la descarga y el remanso evolucionan desde ese estado.")
+log("Condición inicial: canal casi seco; Q constante entra aguas arriba y el frente de mojado evoluciona.")
 time = 0.0
 previous_substep = None
 minimum_substep = output_interval / 1024

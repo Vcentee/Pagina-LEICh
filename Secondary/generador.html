@@ -219,7 +219,7 @@ html[data-theme="dark"] { --viewcube-top: var(--color-page-subtle); --viewcube-f
 .solver-hydraulic-fields label { display: grid; justify-items: center; gap: 5px; color: var(--color-text-muted); font: 600 .74rem "DM Sans", sans-serif; }
 .solver-hydraulic-fields input { width: 130px; height: 34px; padding: 4px 8px; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text-primary); background: var(--color-surface); font: 500 .78rem "DM Sans", sans-serif; text-align: center; }
 .solver-hydraulic-note { margin: 0; color: var(--color-text-muted); font: 500 .74rem/1.45 "DM Sans", sans-serif; text-align: center; }
-.case-result-controls { position: absolute; z-index: 7; right: 18px; bottom: 84px; display: flex; align-items: center; gap: 12px; width: min(470px, calc(100vw - 36px)); padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-text-primary); background: var(--color-surface); box-shadow: 0 4px 18px #0003; }
+.case-result-controls { position: absolute; z-index: 7; right: 18px; bottom: 84px; display: flex; align-items: center; gap: 12px; width: min(600px, calc(100vw - 36px)); padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-text-primary); background: var(--color-surface); box-shadow: 0 4px 18px #0003; }
 .case-result-controls[hidden] { display: none; }
 .case-result-controls input { flex: 1; min-width: 60px; accent-color: var(--color-brand-primary); }
 .case-result-controls button { border: 0; border-radius: 7px; padding: 7px 10px; color: var(--color-on-brand); background: var(--color-brand-primary); cursor: pointer; }
@@ -388,6 +388,7 @@ body.model-picker-focus .case-tools { opacity: 0; pointer-events: none; }
 .gate-config-content { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px 10px; }
 .gate-instance-list { display: grid; gap: 8px; }
 .gate-instance-row { padding: 8px 9px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-page-subtle); }
+.weir-config-row { margin-bottom: 8px; }
 .obstacle-instance-list { display: grid; gap: 10px; margin-top: 10px; }
 .obstacle-instance-row { padding: 10px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-page-subtle); }
 .obstacle-instance-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font: 700 .78rem "DM Sans", sans-serif; }
@@ -986,6 +987,16 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
                 <img src="../Icons/exclamation-mark.svg" alt="">
             </button>
             <div class="gate-config-content">
+                <div class="gate-instance-row weir-config-row" id="weirConfigRow">
+                    <div class="gate-instance-heading"><span>Compuerta vertedero</span></div>
+                    <div class="gate-slider-field">
+                        <label class="gate-slider-heading" for="weirHeightSlider">Altura sobre el fondo</label>
+                        <div class="gate-slider-control">
+                            <div class="gate-slider-wrap" id="weirHeightSliderWrap"><div class="gate-slider-track"><div class="gate-slider-fill"></div></div><input class="gate-instance-slider" id="weirHeightSlider" type="range" min="0" max="0.360" step="0.001" value="0" aria-label="Altura de la compuerta vertedero sobre el fondo en metros"></div>
+                            <input class="gate-slider-number" id="weirHeightNumber" type="number" min="0" max="0.360" step="0.001" value="0.000" aria-label="Altura de la compuerta vertedero en metros (valor editable)"><span class="gate-slider-unit">m</span>
+                        </div>
+                    </div>
+                </div>
                 <div class="gate-instance-list" id="gateInstanceList" aria-live="polite"></div>
                 <div class="obstacle-instance-list" id="obstacleInstanceList" aria-live="polite"></div>
                 <small class="gate-empty" id="gateEmpty">Para configurar, primero añade un componente desde el menú Componentes.</small>
@@ -1119,7 +1130,7 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
             </button>
         </div>
         <div class="elements-showcase-orbit" id="elementsShowcaseOrbit" aria-hidden="true"></div>
-        <div class="case-result-controls" id="caseResultControls" hidden><button type="button" id="casePlayButton" aria-label="Reproducir resultados">▶</button><input id="caseTimeSlider" type="range" min="0" max="0" value="0" aria-label="Instante de la simulación"><output id="caseTimeLabel">t = 0 s</output><button type="button" id="caseViewButton" hidden>Vista 2D</button></div>
+        <div class="case-result-controls" id="caseResultControls" hidden><button type="button" id="casePlayButton" aria-label="Reproducir resultados">▶</button><input id="caseTimeSlider" type="range" min="0" max="0" value="0" aria-label="Instante de la simulación"><output id="caseTimeLabel">t = 0 s</output><button type="button" id="caseViewButton" hidden>Vista 2D</button><button type="button" id="caseVideoButton">Exportar video</button></div>
         <div class="case-notice" id="caseNotice" role="status" hidden></div>
         <div id="modelView"></div>
         <div id="loaderStatus" class="hidden" role="status"></div>
@@ -1139,6 +1150,7 @@ html[data-generator-demo="elementos"] .elements-showcase-orbit { position: absol
 </script>
 <script src="./modelo-canal-estatico.js"></script>
 <script src="./modelo-compuerta-estatico.js"></script>
+<script src="./modelo-vertedero-estatico.js"></script>
 <script src="./caso-export.js"></script>
 <script type="module" onerror="document.getElementById('loaderStatus').textContent='No se pudo descargar el visor 3D. Revisa la conexión y recarga la página.'">
 import * as THREE from 'three';
@@ -1222,6 +1234,7 @@ let selectedEquationForm = 'strong';
 let selectedTemporalScheme = 'euler';
 let caseResults = null;
 let caseWaterSurface = null;
+let caseWaterVolume = null;
 let caseResultPlaying = false;
 let caseResultIndex = 0;
 let caseResultLastAdvance = 0;
@@ -1471,7 +1484,7 @@ function frameModel(smooth = true, dimension = solverDimension) {
   const bounds = new THREE.Box3().setFromObject(modelRoot);
   const size = bounds.getSize(new THREE.Vector3());
   const radius = Math.max(size.length() * .5, .05);
-  floorY = bounds.min.y;
+  floorY = new THREE.Box3().setFromObject(modelRoot.children[0]).min.y;
   makeGrid(Math.max(radius * 9, .3));
   camera.near = Math.max(radius / 1000, .0001);
   camera.far = radius * 100;
@@ -2081,6 +2094,17 @@ const componentFocusToggle = document.getElementById('componentFocusToggle');
 const gateConfigCount = document.getElementById('gateConfigCount');
 const gateEmpty = document.getElementById('gateEmpty');
 const gateError = document.getElementById('gateError');
+const weirHeightSlider = document.getElementById('weirHeightSlider');
+const weirHeightNumber = document.getElementById('weirHeightNumber');
+const weirHeightSliderWrap = document.getElementById('weirHeightSliderWrap');
+let weirHeight = 0;
+let weirMaxHeight = .36;
+const weirPitchRadius = 25 * .005 / (2 * Math.PI);
+weirHeightSlider.addEventListener('input', () => setWeirHeight(weirHeightSlider.value));
+weirHeightNumber.addEventListener('change', () => {
+  const value = weirHeightNumber.value.trim() === '' ? Number.NaN : Number(weirHeightNumber.value);
+  setWeirHeight(Number.isFinite(value) ? value : weirHeight);
+});
 gateConfigHeading.hidden = true;
 gateConfigCount.textContent = 'N° de elementos: 0';
 let modelKey = 'none';
@@ -2141,7 +2165,7 @@ function installGateLegFadeMaterial(material, startY, endY, fadePass) {
     shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGateLegFadeY = (modelMatrix * vec4(transformed, 1.0)).y;\nvGateLegFadeLocalZ = transformed.z;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGateLegFadeAmount;\nuniform float uGateLegFadeStartY;\nuniform float uGateLegFadeEndY;\nuniform float uGateLegFadeSide;\nvarying float vGateLegFadeY;\nvarying float vGateLegFadeLocalZ;');
     const gateLegFadeCode = fadePass === 'opaque' ? 'if (uGateLegFadeAmount > 0.001 && gateLegFadeMask > 0.001) discard;' : 'if (uGateLegFadeAmount <= 0.001 || gateLegFadeMask <= 0.001) discard;\ndiffuseColor.a *= 1.0 - uGateLegFadeAmount * gateLegFadeMask;\nif (uGateLegFadeAmount > 0.999 && gateLegFadeMask > 0.999) discard;';
-    shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\nfloat gateLegFadeHeight = smoothstep(uGateLegFadeStartY, uGateLegFadeStartY + 0.008, vGateLegFadeY) * (1.0 - smoothstep(uGateLegFadeEndY - 0.008, uGateLegFadeEndY, vGateLegFadeY));\nfloat gateLegFadeMask = gateLegFadeHeight * step(0.20, uGateLegFadeSide * vGateLegFadeLocalZ);\n${gateLegFadeCode}`);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\nfloat gateLegFadeHeight = smoothstep(uGateLegFadeStartY, uGateLegFadeStartY + 0.008, vGateLegFadeY) * (1.0 - smoothstep(uGateLegFadeEndY - 0.008, uGateLegFadeEndY, vGateLegFadeY));\nfloat gateLegFadeMask = gateLegFadeHeight * step(0.20, -uGateLegFadeSide * vGateLegFadeLocalZ);\n${gateLegFadeCode}`);
   };
   material.customProgramCacheKey = () => `interior-gate-leg-fade-${fadePass}-v1`;
   material.transparent = fadePass === 'fade';
@@ -2302,7 +2326,7 @@ function setGatePosition(instance, previousX = instance.x) {
   const limits = getGateSlideLimits();
   if (!limits) return;
   instance.x = THREE.MathUtils.clamp(instance.x, limits.min, limits.max);
-  instance.group.position.set(instance.x - limits.gateCenterX, gateAlignment.y, gateAlignment.z);
+   instance.group.position.set(cachedModels.gate.position.x + instance.x - limits.gateCenterX, cachedModels.gate.position.y + gateAlignment.y, cachedModels.gate.position.z + gateAlignment.z);
   followFocusedComponentPosition('gate', instance, previousX);
 }
 function setGateOpening(instance) {
@@ -2325,7 +2349,8 @@ function createGateInstanceGroup(instance) {
   const axis = getNamedBounds(cachedModels.gate, 'Cuerpo6')?.getCenter(new THREE.Vector3()) || new THREE.Vector3(-.015, .477, 0);
   const crankPivot = new THREE.Group();
   crankPivot.name = 'Eje_de_manivela';
-  crankPivot.position.copy(axis);
+   group.updateMatrixWorld(true);
+   crankPivot.position.copy(group.worldToLocal(axis));
   movingAssembly.add(crankPivot);
   group.updateMatrixWorld(true);
   movingAssembly.updateMatrixWorld(true);
@@ -2572,7 +2597,7 @@ function renderGateInstanceControls() {
   const componentCount = gateInstances.length + obstacleInstances.length;
   gateConfigCount.textContent = 'N° de elementos: ' + componentCount;
   gateConfigHeading.hidden = componentCount === 0;
-  gateEmpty.hidden = componentCount > 0;
+  gateEmpty.hidden = modelKey === 'canal' || componentCount > 0;
   componentFocusToggle.hidden = componentCount === 0;
   updateComponentFocusButtons();
   const positionLimits = getGateSlideLimits();
@@ -3347,6 +3372,46 @@ function disposeActiveModel() {
   obstacleInstances.forEach(instance => { instance.group = null; });
   modelRoot = null;
 }
+function setWeirHeight(value) {
+  weirHeight = THREE.MathUtils.clamp(Number(value), 0, weirMaxHeight);
+  const weir = modelRoot?.getObjectByName('Compuerta_Vertedero');
+  const movingAssembly = weir?.getObjectByName('Vertedero_Conjunto_movil');
+  if (movingAssembly) movingAssembly.position.y = weirHeight;
+  for (const bodyNumber of [4, 5, 6, 9, 10]) {
+    const pivot = weir?.getObjectByName('Vertedero_Giro_' + bodyNumber);
+    if (pivot) pivot.rotation.z = -weirHeight / weirPitchRadius;
+  }
+  weirHeightSlider.value = String(weirHeight);
+  weirHeightNumber.value = weirHeight.toFixed(3);
+  weirHeightSliderWrap.style.setProperty('--slider-progress', (weirMaxHeight ? 100 * weirHeight / weirMaxHeight : 0) + '%');
+}
+function prepareWeirKinematics(weir) {
+  weir.updateMatrixWorld(true);
+  const axle = weir.getObjectByName('Vertedero_Cuerpo6');
+  if (!axle) throw new Error('No se encontró el eje Cuerpo6 del vertedero.');
+  const axleCenter = new THREE.Box3().setFromObject(axle).getCenter(new THREE.Vector3());
+  const movingAssembly = new THREE.Group();
+  movingAssembly.name = 'Vertedero_Conjunto_movil';
+  weir.add(movingAssembly);
+  movingAssembly.updateMatrixWorld(true);
+  for (const bodyNumber of [1, 2, 3]) {
+    const body = weir.getObjectByName('Vertedero_Cuerpo' + bodyNumber);
+    if (body) movingAssembly.attach(body);
+  }
+  for (const bodyNumber of [4, 5, 6, 9, 10]) {
+    const body = weir.getObjectByName('Vertedero_Cuerpo' + bodyNumber);
+    if (!body) continue;
+    const center = new THREE.Box3().setFromObject(body).getCenter(new THREE.Vector3());
+    center.x = axleCenter.x;
+    center.y = axleCenter.y;
+    const pivot = new THREE.Group();
+    pivot.name = 'Vertedero_Giro_' + bodyNumber;
+    weir.add(pivot);
+    pivot.position.copy(weir.worldToLocal(center));
+    pivot.updateMatrixWorld(true);
+    pivot.attach(body);
+  }
+}
 function showEmptyWorkspace() {
   disposeActiveModel();
   floorY = 0;
@@ -3395,7 +3460,17 @@ function activateCanalModel() {
     object.add(lowerPass);
   });
   modelRoot.add(copy);
+  if (cachedModels.weir) {
+    const weir = cachedModels.weir.clone(true);
+    weir.traverse(object => {
+      if (object.geometry) object.geometry = object.geometry.clone();
+      if (object.material) object.material = object.material.clone();
+    });
+    prepareWeirKinematics(weir);
+    modelRoot.add(weir);
+  }
   scene.add(modelRoot);
+  setWeirHeight(weirHeight);
   updateMeshOverlay();
   gateInstances.forEach(createGateInstanceGroup);
   obstacleInstances.forEach(createObstacleInstanceGroup);
@@ -3520,6 +3595,16 @@ function loadGateModel() {
           const frameEdges = gateFrame.children.find(child => child.isLineSegments && child.name === 'Cuerpo3_aristas');
           if (frameEdges) installGateLegFadePass(frameEdges, interiorFadeStartY, gateFrameFadeEndY);
         }
+         // Girar la compuerta completa alrededor de su centro, sin desplazar la hoja.
+         const gatePivotX = gateLeaf.getCenter(new THREE.Vector3()).x;
+         const gatePivotZ = (c13.z + c14.z) * .5;
+         sourceModel.position.x += 2 * gatePivotX;
+         sourceModel.position.z += 2 * gatePivotZ;
+         sourceModel.rotation.y += Math.PI;
+         sourceModel.updateMatrixWorld(true);
+         const turnedShoe13 = getNamedBounds(sourceModel, 'Cuerpo13').getCenter(new THREE.Vector3());
+         const turnedShoe14 = getNamedBounds(sourceModel, 'Cuerpo14').getCenter(new THREE.Vector3());
+         gateAlignment.z = (r71.z + r72.z - turnedShoe13.z - turnedShoe14.z) * .5;
         cachedModels.gate = sourceModel;
         if (modelRoot && modelKey === 'canal') gateInstances.forEach(createGateInstanceGroup);
         resolve(sourceModel);
@@ -3533,9 +3618,48 @@ function loadGateModel() {
   loadPromise.catch(() => {});
   return loadPromise;
 }
+function loadWeirModel() {
+  if (cachedModels.weir) return Promise.resolve(cachedModels.weir);
+  const encodedModel = window.LEICH_GENERATOR_MODEL_WEIR;
+  if (!encodedModel) return Promise.reject(new Error('No se encontró el modelo integrado de la compuerta vertedero.'));
+  const binary = atob(encodedModel);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Promise((resolve, reject) => new GLTFLoader().parse(bytes.buffer, '', gltf => {
+    try {
+      const weir = gltf.scene;
+      weir.name = 'Compuerta_Vertedero';
+      weir.updateMatrixWorld(true);
+      const leaf = getNamedBounds(weir, 'Cuerpo1');
+      const bed = getNamedBounds(cachedModels.canal, 'Cuerpo2');
+      if (!leaf || !bed) throw new Error('No se encontraron Cuerpo1 del vertedero o Cuerpo2 del fondo.');
+      const rail = getNamedBounds(cachedModels.canal, 'Cuerpo71');
+      if (rail) weirMaxHeight = Math.max(0, Math.round((rail.min.y - bed.max.y) * 1000) / 1000);
+      weirHeightSlider.max = String(weirMaxHeight);
+      weirHeightNumber.max = String(weirMaxHeight);
+      weir.position.set(bed.max.x - leaf.min.x, bed.max.y - leaf.max.y, bed.getCenter(new THREE.Vector3()).z - leaf.getCenter(new THREE.Vector3()).z);
+      weir.traverse(object => {
+        if (!object.isMesh) return;
+        object.name = 'Vertedero_' + object.name;
+        convertFusionColorsToLinear(object.geometry);
+        object.material = new THREE.MeshLambertMaterial({ color: object.material.color.clone(), vertexColors: object.material.vertexColors, side: THREE.DoubleSide });
+        object.castShadow = true;
+        object.receiveShadow = true;
+        const edgeGeometry = new THREE.EdgesGeometry(object.geometry, 24);
+        const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x24313b, transparent: true, opacity: .88, depthWrite: false, toneMapped: false });
+        const edgeLines = new THREE.LineSegments(edgeGeometry, edgeMaterial);
+        edgeLines.name = object.name + '_aristas';
+        edgeLines.renderOrder = 2;
+        object.add(edgeLines);
+      });
+      cachedModels.weir = weir;
+      resolve(weir);
+    } catch (error) { reject(error); }
+  }, reject));
+}
 function loadCanalModel() {
-  if (cachedModels.canal) return Promise.resolve(cachedModels.canal);
   if (modelLoadPromises.canal) return modelLoadPromises.canal;
+  if (cachedModels.canal && cachedModels.weir) return Promise.resolve(cachedModels.canal);
   const encodedModel = window.LEICH_GENERATOR_MODEL_CANAL;
   if (!encodedModel) return Promise.reject(new Error('Integrated channel model is unavailable.'));
   const binary = atob(encodedModel);
@@ -3584,7 +3708,7 @@ function loadCanalModel() {
         object.add(edgeLines);
       });
       cachedModels.canal = sourceModel;
-      resolve(sourceModel);
+      loadWeirModel().then(() => resolve(sourceModel), reject);
     }, reject);
   });
   modelLoadPromises.canal = loadPromise;
@@ -3597,7 +3721,7 @@ function selectModel(key) {
   modelKey = key;
   updateModelPicker();
   if (key === 'none') { setInteriorFadeLevel(0); showEmptyWorkspace(); return; }
-  if (cachedModels.canal) { activateCanalModel(); status.classList.add('hidden'); return; }
+  if (cachedModels.canal && cachedModels.weir) { activateCanalModel(); status.classList.add('hidden'); return; }
   disposeActiveModel();
   status.textContent = 'Cargando modelo del canal.';
   status.classList.remove('hidden');
@@ -3979,6 +4103,7 @@ const caseTimeSlider = document.getElementById('caseTimeSlider');
 const caseTimeLabel = document.getElementById('caseTimeLabel');
 const casePlayButton = document.getElementById('casePlayButton');
 const caseViewButton = document.getElementById('caseViewButton');
+const caseVideoButton = document.getElementById('caseVideoButton');
 const fixedChannelManning = Object.freeze({ bed: .013, walls: .013 });
 const caseNumber = id => Number(document.getElementById(id).value);
 function showCaseNotice(message) {
@@ -3988,7 +4113,7 @@ function showCaseNotice(message) {
   showCaseNotice.timer = setTimeout(() => { caseNotice.hidden = true; }, 6500);
 }
 function caseGeometrySignature() {
-  return JSON.stringify({ modelKey, solverDimension, selectedProblem, solver: [selectedSolverMethod, selectedTemporalScheme, solverStationaryToggle.checked, caseNumber('solverTotalTime'), caseNumber('solverTimeStep')], hydraulic: ['caseDischarge', 'caseSlope', 'caseGateCd'].map(caseNumber), mesh: [caseNumber('meshStart'), caseNumber('meshEnd'), caseNumber('meshSize')], gates: gateInstances.map(({ x, clearance, manning }) => [x, clearance, manning]), obstacles: obstacleInstances.map(({ x, height, manning, centerBase, rectangleBases, triangleBases, shapes }) => [x, height, manning, centerBase, rectangleBases, triangleBases, shapes]) });
+  return JSON.stringify({ modelKey, solverDimension, selectedProblem, weirHeight, solver: [selectedSolverMethod, selectedTemporalScheme, solverStationaryToggle.checked, caseNumber('solverTotalTime'), caseNumber('solverTimeStep')], hydraulic: ['caseDischarge', 'caseSlope', 'caseGateCd'].map(caseNumber), mesh: [caseNumber('meshStart'), caseNumber('meshEnd'), caseNumber('meshSize')], gates: gateInstances.map(({ x, clearance, manning }) => [x, clearance, manning]), obstacles: obstacleInstances.map(({ x, height, manning, centerBase, rectangleBases, triangleBases, shapes }) => [x, height, manning, centerBase, rectangleBases, triangleBases, shapes]) });
 }
 function currentCase() {
   if (modelKey !== 'canal' || !modelRoot) throw new Error('Selecciona primero el Canal Hidráulico.');
@@ -3998,6 +4123,7 @@ function currentCase() {
   const configuration = {
     format: 'leich.caso', version: 1, name: 'caso', model: 'canal',
     channel: { xMin: bounds.min.x, xMax: bounds.max.x, width: bed.max.z - bed.min.z, floorY: bed.max.y, zMin: bed.min.z },
+    weir: { height: weirHeight },
     mesh: { start: caseNumber('meshStart'), end: caseNumber('meshEnd'), size: caseNumber('meshSize') },
     hydraulics: { inflow: caseNumber('caseDischarge'), slope: caseNumber('caseSlope'), manning: fixedChannelManning.bed, manningWalls: fixedChannelManning.walls, outlet: 'free-critical', gateCd: caseNumber('caseGateCd') },
     solver: { view: solverDimension, equation: selectedProblem, method: selectedSolverMethod, stationary: solverStationaryToggle.checked, scheme: selectedTemporalScheme, duration: caseNumber('solverTotalTime'), dt: caseNumber('solverTimeStep') },
@@ -4014,6 +4140,7 @@ function validateCase(value) {
   const c = value.channel, m = value.mesh, h = value.hydraulics, s = value.solver;
   if (!c || !m || !h || !s || !Array.isArray(value.gates) || !Array.isArray(value.obstacles)) throw new Error('Faltan datos de geometría, malla o solver.');
   finite(c.xMin, -100, 100, 'inicio del canal'); finite(c.xMax, c.xMin + .01, 100, 'fin del canal'); finite(c.width, .001, 100, 'ancho'); finite(c.floorY, -100, 100, 'fondo del canal'); finite(c.zMin, -100, 100, 'límite transversal');
+  if (value.weir !== undefined) finite(value.weir?.height, 0, .36, 'altura del vertedero');
   finite(m.start, c.xMin, c.xMax, 'inicio de malla'); finite(m.end, m.start + .001, c.xMax, 'fin de malla'); finite(m.size, .001, 10, 'tamaño de malla');
   finite(h.inflow, .000001, 1000, 'caudal'); finite(h.slope, 0, 1, 'pendiente'); finite(h.manning, .000001, 1, 'Manning del fondo'); if (h.manningWalls !== undefined) finite(h.manningWalls, .000001, 1, 'Manning de paredes'); finite(h.gateCd, .01, 1, 'coeficiente de descarga');
   if (h.outlet !== 'free-critical' || !['sv-1d', 'sv-2d'].includes(s.equation) || !['newton', 'picard', 'picard-aa'].includes(s.method) || !['euler', 'bdf2'].includes(s.scheme) || (s.equation === 'sv-1d' && s.view !== '2D') || (s.equation === 'sv-2d' && s.view !== '3D')) throw new Error('Opciones de simulación no compatibles.');
@@ -4042,6 +4169,7 @@ function clearCaseResults() {
   caseResultControls.hidden = true; casePlayButton.textContent = '▶';
   document.getElementById('saveCaseButton').textContent = 'Guardar caso';
   if (caseWaterSurface) { scene.remove(caseWaterSurface); caseWaterSurface.geometry.dispose(); caseWaterSurface.material.dispose(); caseWaterSurface = null; }
+  if (caseWaterVolume) { scene.remove(caseWaterVolume); caseWaterVolume.geometry.dispose(); caseWaterVolume.material.dispose(); caseWaterVolume = null; }
   updateSolverDimensionOptions();
   if (restore3D) { controls.enableRotate = true; frameModel(true, '3D'); }
 }
@@ -4051,9 +4179,19 @@ function showCaseResultFrame(index) {
   if (!env) return;
   const xs = caseResults.x, zs = caseResults.dimension === 'sv-2d' ? caseResults.z : [env.zMin, env.zMin + env.span];
   const widthCount = caseResults.dimension === 'sv-2d' ? zs.length : 1;
-  const depthAt = (i, j) => frame[i * widthCount + (caseResults.dimension === 'sv-2d' ? j : 0)];
+  const gateCorrections = (caseResults.gateFaces || []).map(face => {
+    const gateIndex = xs.findIndex(x => Math.abs(x - face.x) < 1e-6);
+    if (gateIndex < 0 || gateIndex + 1 >= xs.length) return null;
+    const nextDepth = zs.reduce((sum, _, j) => sum + frame[(gateIndex + 1) * widthCount + (caseResults.dimension === 'sv-2d' ? j : 0)], 0) / zs.length;
+    return { x: face.x, difference: nextDepth - face.east[index] };
+  }).filter(Boolean);
+  const depthAt = (i, j) => {
+    const raw = frame[i * widthCount + (caseResults.dimension === 'sv-2d' ? j : 0)];
+    const gate = [...gateCorrections].reverse().find(item => xs[i] > item.x + 1e-6);
+    return gate ? Math.max(0, raw - gate.difference) : raw;
+  };
   const bedAt = (i, j) => caseResults.bed?.[i * widthCount + (caseResults.dimension === 'sv-2d' ? j : 0)] ?? 0;
-  const columns = [], contacts = [];
+  const columns = [];
   for (let i = 0; i < xs.length; i++) {
     const gate = caseResults.case?.gates?.find(item => Math.abs(item.x - xs[i]) < 1e-6);
     if (!gate || i === 0 || i === xs.length - 1) {
@@ -4063,8 +4201,8 @@ function showCaseResultFrame(index) {
     const instance = gateInstances.find(item => Math.abs(item.x - gate.x) < 1e-6);
     instance?.group?.updateMatrixWorld(true);
     const leaf = instance?.group ? getNamedBounds(instance.group, 'Cuerpo1') : null;
-    let westX = Math.max(xs[i - 1] + .001, (leaf?.min.x ?? gate.x - .003) - .001);
-    let eastX = Math.min(xs[i + 1] - .001, (leaf?.max.x ?? gate.x + .003) + .002);
+    let westX = Math.max(xs[i - 1] + .001, (leaf?.min.x ?? gate.x - .003) - .003);
+    let eastX = Math.min(xs[i + 1] - .001, (leaf?.max.x ?? gate.x + .003) + .003);
     if (westX >= eastX) { westX = gate.x - .002; eastX = gate.x + .002; }
     const face = caseResults.gateFaces?.find(item => Math.abs(item.x - gate.x) < 1e-6);
     const westDepth = face?.west[index] ?? zs.reduce((sum, _, j) => sum + depthAt(i - 1, j), 0) / zs.length;
@@ -4072,41 +4210,54 @@ function showCaseResultFrame(index) {
     const submergence = eastDepth / Math.max(westDepth, 1e-6);
     const submergedWeight = THREE.MathUtils.smoothstep(submergence, .67, .80);
     const jetDepth = THREE.MathUtils.lerp(Math.min(gate.clearance, eastDepth), eastDepth, submergedWeight);
+    const openingDepth = Math.max(0, Math.min(gate.clearance, (leaf?.min.y ?? env.floorY + gate.clearance) - env.floorY));
+    const throatDepth = Math.min(openingDepth, westDepth, Math.max(jetDepth, 0));
     columns.push({ x: westX, heights: zs.map(() => westDepth), beds: zs.map((_, j) => bedAt(i, j)) });
-    columns.push({ x: eastX, heights: zs.map(() => jetDepth), beds: zs.map((_, j) => bedAt(i, j)), breakBefore: true });
-    if (Math.abs(jetDepth - eastDepth) > 1e-4) columns.push({ x: eastX + Math.min(.035, (xs[i + 1] - eastX) * .55), heights: zs.map(() => eastDepth), beds: zs.map((_, j) => bedAt(i, j)) });
-    if (westDepth > gate.clearance) contacts.push({ x: westX, depth: westDepth, opening: gate.clearance, beds: zs.map((_, j) => bedAt(i, j)) });
+    columns.push({ x: eastX, heights: zs.map(() => throatDepth), beds: zs.map((_, j) => bedAt(i, j)) });
   }
   const vertices = [], indices = [];
   for (let i = 0; i < columns.length; i++) for (let j = 0; j < zs.length; j++) {
     const column = columns[i];
     vertices.push(column.x, env.floorY + column.beds[j] + column.heights[j] + .002, zs[j]);
-    if (i && j && !column.breakBefore) { const a = (i - 1) * zs.length + j - 1, b = i * zs.length + j - 1; indices.push(a, b, a + 1, b, b + 1, a + 1); }
-  }
-  for (const contact of contacts) for (let j = 0; j < zs.length; j++) {
-    const start = vertices.length / 3;
-    vertices.push(contact.x, env.floorY + contact.beds[j] + contact.opening + .002, zs[j]);
-    vertices.push(contact.x, env.floorY + contact.beds[j] + contact.depth + .002, zs[j]);
-    if (j) { const a = start - 2, b = start; indices.push(a, b, a + 1, b, b + 1, a + 1); }
+    if (i && j) {
+      const previous = columns[i - 1];
+      if (Math.max(previous.heights[j - 1], previous.heights[j], column.heights[j - 1], column.heights[j]) > .0005) {
+        const a = (i - 1) * zs.length + j - 1, b = i * zs.length + j - 1; indices.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    }
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); geometry.setIndex(indices); geometry.computeVertexNormals();
   if (!caseWaterSurface) { caseWaterSurface = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x1487c6, transparent: true, opacity: .74, roughness: .22, metalness: .02, side: THREE.DoubleSide, depthWrite: false })); caseWaterSurface.name = 'Superficie_de_agua_simulada'; scene.add(caseWaterSurface); }
   else { caseWaterSurface.geometry.dispose(); caseWaterSurface.geometry = geometry; }
+  const volumeVertices = [], volumeIndices = [];
+  const addVolumeFace = (a, b, c, d) => { const offset = volumeVertices.length / 3; volumeVertices.push(...a, ...b, ...c, ...d); volumeIndices.push(offset, offset + 1, offset + 2, offset, offset + 2, offset + 3); };
+  for (let i = 0; i < columns.length - 1; i++) {
+    const left = columns[i], right = columns[i + 1];
+    for (const j of [0, zs.length - 1]) {
+      if (Math.max(left.heights[j], right.heights[j]) <= .0005) continue;
+      const z = zs[j], bottomLeft = env.floorY + left.beds[j] + .003, bottomRight = env.floorY + right.beds[j] + .003;
+      addVolumeFace([left.x, bottomLeft, z], [right.x, bottomRight, z], [right.x, bottomRight + right.heights[j], z], [left.x, bottomLeft + left.heights[j], z]);
+    }
+  }
+  const volumeGeometry = new THREE.BufferGeometry();
+  volumeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(volumeVertices, 3)); volumeGeometry.setIndex(volumeIndices); volumeGeometry.computeVertexNormals();
+  if (!caseWaterVolume) { caseWaterVolume = new THREE.Mesh(volumeGeometry, new THREE.MeshPhysicalMaterial({ color: 0x1487c6, transparent: true, opacity: .24, roughness: .12, metalness: 0, clearcoat: .8, clearcoatRoughness: .08, side: THREE.DoubleSide, depthWrite: false })); caseWaterVolume.name = 'Volumen_de_agua_simulada'; caseWaterVolume.renderOrder = 1; scene.add(caseWaterVolume); }
+  else { caseWaterVolume.geometry.dispose(); caseWaterVolume.geometry = volumeGeometry; }
   caseResultIndex = index; caseTimeSlider.value = String(index); caseTimeLabel.textContent = `t = ${Number(caseResults.times[index]).toFixed(2)} s`;
 }
 function installCaseResults(value) {
   validateCaseResults(value, selectedProblem);
   const configuration = currentCase();
-  const keys = ['channel', 'mesh', 'hydraulics', 'solver', 'gates', 'obstacles'];
-  if (!value.case || keys.some(key => JSON.stringify(value.case[key]) !== JSON.stringify(configuration[key]))) throw new Error('Los resultados corresponden a otra configuración del caso.');
+  const keys = ['channel', 'mesh', 'hydraulics', 'solver', 'weir', 'gates', 'obstacles'];
+  if (!value.case || keys.some(key => JSON.stringify(key === 'weir' ? (value.case.weir ?? { height: 0 }) : value.case[key]) !== JSON.stringify(configuration[key]))) throw new Error('Los resultados corresponden a otra configuración del caso.');
   clearCaseResults();
   caseResults = value;
   caseTimeSlider.max = String(value.times.length - 1); caseResultControls.hidden = false;
   if (value.dimension === 'sv-1d' && solverDimension !== '2D') setSolverDimension('2D');
   caseViewButton.hidden = value.dimension !== 'sv-2d'; caseViewButton.textContent = 'Vista 2D';
   caseResultGeometrySignature = caseGeometrySignature();
-  updateSolverDimensionOptions(); showCaseResultFrame(0);
+  updateSolverDimensionOptions(); showCaseResultFrame(Math.min(1, value.times.length - 1));
 }
 function downloadCaseBlob(name, data, type) {
   const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([data], { type })); link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
@@ -4135,6 +4286,7 @@ async function openCase(value) {
   solverDimension = value.solver.view; selectedProblem = value.solver.equation;
   document.body.classList.toggle('solver-mode-2d', solverDimension === '2D');
   selectModel('canal');
+  setWeirHeight(value.weir?.height ?? 0);
   for (const saved of value.gates) { const instance = { ...saved, id: nextGateId++, group: null }; gateInstances.push(instance); createGateInstanceGroup(instance); }
   for (const saved of value.obstacles) { const instance = { ...saved, id: nextObstacleId++, draftShapes: { ...saved.shapes }, group: null }; obstacleInstances.push(instance); createObstacleInstanceGroup(instance); }
   renderGateInstanceControls();
@@ -4174,12 +4326,78 @@ caseViewButton.addEventListener('click', () => {
   caseViewButton.textContent = caseResultFlatView ? 'Vista 3D' : 'Vista 2D';
   if (caseResultFlatView) {
     const bounds = new THREE.Box3().setFromObject(modelRoot), center = bounds.getCenter(new THREE.Vector3());
-    const fov = 5, extent = Math.max(bounds.max.z - bounds.min.z, (bounds.max.x - bounds.min.x) / Math.max(camera.aspect, .1)) * 1.18;
+    if (grid) { grid.rotation.x = Math.PI / 2; grid.position.set(center.x, floorY, bounds.min.z - gridSize * .002); }
+    const fov = 3, extent = Math.max(bounds.max.y - bounds.min.y, (bounds.max.x - bounds.min.x) / Math.max(camera.aspect, .1)) * 1.18;
     const distance = extent / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)));
     camera.far = Math.max(camera.far, distance * 2);
-    setCamera([0, 1, 0], '2D - Planta', true, distance, center, null, fov);
+    setCamera([0, 0, 1], '2D - Perfil longitudinal', true, distance, center, null, fov);
     if (cameraTransition) cameraTransition.onComplete = () => { controls.enableRotate = false; };
   } else { controls.enableRotate = true; if (grid) { grid.rotation.set(0, 0, 0); grid.position.set(0, floorY - gridSize * .002, 0); } frameModel(true, '3D'); }
+});
+caseVideoButton.addEventListener('click', async () => {
+  if (!caseResults || !modelRoot || caseVideoButton.disabled) return;
+  const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8'].find(type => MediaRecorder.isTypeSupported(type));
+  if (!mimeType) { showCaseNotice('Este navegador no admite la exportación de video WebM.'); return; }
+  const previousIndex = caseResultIndex, previousBackground = scene.background, previousGridVisible = grid?.visible;
+  const wasPlaying = caseResultPlaying;
+  const frames = caseResults.times, duration = Number(frames[frames.length - 1]) - Number(frames[0]);
+  const width = 1920, height = Math.max(2, Math.round(width / camera.aspect / 2) * 2), fps = 30;
+  const videoCanvas = document.createElement('canvas');
+  const videoRenderer = new THREE.WebGLRenderer({ canvas: videoCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+  videoRenderer.setSize(width, height, false);
+  videoRenderer.outputColorSpace = renderer.outputColorSpace;
+  videoRenderer.toneMapping = renderer.toneMapping;
+  videoRenderer.toneMappingExposure = renderer.toneMappingExposure;
+  videoRenderer.shadowMap.enabled = renderer.shadowMap.enabled;
+  videoRenderer.shadowMap.type = renderer.shadowMap.type;
+  videoRenderer.setClearColor(0x000000, 0);
+  const videoCamera = camera.clone();
+  videoCamera.aspect = width / height;
+  videoCamera.updateProjectionMatrix();
+  const stream = videoCanvas.captureStream(0), track = stream.getVideoTracks()[0], chunks = [];
+  const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 8000000 });
+  const recorded = new Promise((resolve, reject) => {
+    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    recorder.onstop = resolve;
+    recorder.onerror = event => reject(event.error || new Error('Falló la grabación.'));
+  });
+  caseVideoButton.disabled = true;
+  caseResultPlaying = false;
+  scene.background = null;
+  if (grid) grid.visible = false;
+  try {
+    recorder.start();
+    const started = performance.now();
+    let frameNumber = 0, resultIndex = Math.min(1, frames.length - 1);
+    while (frameNumber <= Math.ceil(duration * fps)) {
+      const due = started + frameNumber * 1000 / fps;
+      await new Promise(resolve => setTimeout(resolve, Math.max(0, due - performance.now())));
+      const time = Number(frames[0]) + Math.min(frameNumber / fps, duration);
+      while (resultIndex + 1 < frames.length && Number(frames[resultIndex + 1]) <= time) resultIndex++;
+      showCaseResultFrame(resultIndex);
+      videoRenderer.render(scene, videoCamera);
+      track.requestFrame();
+      frameNumber++;
+    }
+    recorder.stop();
+    await recorded;
+    const blob = new Blob(chunks, { type: mimeType }), url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'simulacion_canal_transparente.webm'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    showCaseNotice('Video transparente exportado con la cámara actual.');
+  } catch (error) {
+    if (recorder.state !== 'inactive') recorder.stop();
+    showCaseNotice(`No se pudo exportar el video: ${error.message}`);
+  } finally {
+    stream.getTracks().forEach(mediaTrack => mediaTrack.stop());
+    videoRenderer.dispose();
+    scene.background = previousBackground;
+    if (grid) grid.visible = previousGridVisible;
+    showCaseResultFrame(previousIndex);
+    caseResultPlaying = wasPlaying;
+    caseVideoButton.disabled = false;
+  }
 });
 function animate(now) {
   requestAnimationFrame(animate);
